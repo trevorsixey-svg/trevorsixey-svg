@@ -102,6 +102,23 @@ A reproducible model-lifecycle reference implementation covering training, valid
   <a href="https://github.com/trevorsixey-svg/enterprise-mlops-model-governance"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
 </p>
 
+### 05 · Distributed Data Engineering & Real-Time Intelligence Platform
+
+A reproducible event-ingestion and lakehouse project demonstrating Kafka integration, Bronze-Silver-Gold transformations, Parquet storage, DuckDB analytics and optional Spark processing.
+
+**Engineering highlights**
+- Validated synthetic event contract and rejected-record handling.
+- Local batch pipeline and optional Kafka producer/consumer.
+- Medallion Parquet layers and curated analytical aggregates.
+- DuckDB SQL over Parquet, with a Streamlit dashboard.
+- Optional PySpark aggregation, MinIO object storage and Airflow orchestration.
+- Benchmark protocol, automated tests and GitHub Actions CI.
+
+<p>
+  <a href="https://github.com/trevorsixey-svg/distributed-data-engineering-platform"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
+  <img src="https://img.shields.io/badge/Live%20Dashboard-Deployment%20pending-64748B?style=flat-square" alt="Deployment pending">
+</p>
+
 ---
 
 ## Technical toolkit
