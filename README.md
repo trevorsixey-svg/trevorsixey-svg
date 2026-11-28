@@ -116,7 +116,7 @@ A reproducible event-ingestion and lakehouse project demonstrating Kafka integra
 
 <p>
   <a href="https://github.com/trevorsixey-svg/distributed-data-engineering-platform"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
-  <img src="https://img.shields.io/badge/Live%20Dashboard-Deployment%20pending-64748B?style=flat-square" alt="Deployment pending">
+  <a href="https://distributed-data-engineering-platform-txm65vhyk9jnyhh3ekvbje.streamlit.app/"><img src="https://img.shields.io/badge/Live%20Dashboard-Open-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="Live dashboard"></a>
 </p>
 
 ---
