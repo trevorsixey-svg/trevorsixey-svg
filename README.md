@@ -13,7 +13,7 @@ Building reproducible analytical systems and practical AI applications — from 
 
 <p>
   <a href="https://github.com/trevorsixey-svg"><img src="https://img.shields.io/badge/GitHub-trevorsixey--svg-181717?style=for-the-badge&logo=github" alt="GitHub"></a>
-  <a href="https://trevorsixey-ai-evaluation.streamlit.app"><img src="https://img.shields.io/badge/Portfolio-4%20Live%20Demos-16877F?style=for-the-badge&logo=streamlit&logoColor=white" alt="Live portfolio"></a>
+  <a href="https://trevorsixey-ai-evaluation.streamlit.app"><img src="https://img.shields.io/badge/Portfolio-6%20Live%20Demos-16877F?style=for-the-badge&logo=streamlit&logoColor=white" alt="Live portfolio"></a>
 </p>
 
 </div>
@@ -121,35 +121,20 @@ A reproducible event-ingestion and lakehouse project demonstrating Kafka integra
 
 ### 06 · CIVICSHIELD — Nairobi Urban Resilience Digital Twin
 
-A lightweight urban resilience research demonstrator that models a synthetic Nairobi-inspired road network, applies flood and road-closure scenarios, evaluates critical-facility accessibility and ranks response priorities.
+An interactive, research-oriented digital twin that simulates synthetic Nairobi-situated road disruptions, evaluates hospital and critical-facility accessibility, models emergency dispatch and compares resilience interventions.
 
 **Engineering highlights**
-- Reproducible graph-based city network and synthetic critical facilities.
-- Scenario engine for flood exposure, road closures and compound disruptions.
-- Shortest-path accessibility analysis from response stations to hospitals, shelters and critical sites.
-- Baseline-versus-disrupted resilience indicators and downloadable reports.
+- Deterministic 160-node synthetic urban road graph and fictional facility inventory.
+- Spatial rainfall/flood severity and road-closure scenarios.
+- NetworkX shortest-path routing and hospital-accessibility metrics.
+- SimPy discrete-event emergency dispatch with ambulance capacity and queueing.
+- Comparative strategies: no intervention, targeted drainage and emergency-corridor clearance.
+- Transparent multi-criteria ranking, resilience indicators and downloadable scenario reports.
 - Streamlit command centre, automated tests and GitHub Actions CI.
 
 <p>
+  <a href="https://civicshield-nairobi-urban-resilience-egjyu9p2qdovkbzmwnj7nq.streamlit.app/"><img src="https://img.shields.io/badge/Live%20Dashboard-Open-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="Live dashboard"></a>
   <a href="https://github.com/trevorsixey-svg/civicshield-nairobi-urban-resilience"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
-  <img src="https://img.shields.io/badge/Live%20Dashboard-Deployment%20pending-64748B?style=flat-square" alt="Deployment pending">
-</p>
-
-### 06 · CIVICSHIELD — Nairobi Urban Resilience Digital Twin
-
-An interactive synthetic-city digital twin for controlled urban flood disruption, network accessibility, emergency dispatch and resilience-strategy comparison.
-
-**Engineering highlights**
-- Deterministic 160-node synthetic Nairobi-situated road network and facility inventory.
-- Spatial flood severity and road-closure modelling.
-- NetworkX shortest-path routing and hospital accessibility metrics.
-- SimPy discrete-event emergency dispatch with ambulance queueing.
-- Comparative evaluation of targeted drainage and emergency-corridor strategies.
-- Transparent multi-criteria ranking, Streamlit command centre, tests and CI.
-
-<p>
-  <a href="https://github.com/trevorsixey-svg/civicshield-nairobi-urban-resilience"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
-  <img src="https://img.shields.io/badge/Streamlit-Deployment%20pending-64748B?style=flat-square&logo=streamlit" alt="Deployment pending">
 </p>
 
 ---
