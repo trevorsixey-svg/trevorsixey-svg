@@ -158,6 +158,25 @@ A reproducible federated-learning research platform for collaborative model trai
 
 ---
 
+### 08 · SENTINEL AI — Cybersecurity Threat Intelligence Platform
+
+An explainable defensive security analytics workbench combining supervised intrusion classification, anomaly detection, transparent detection rules, synthetic IOC correlation, MITRE ATT&CK context and an incident-investigation workflow.
+
+**Engineering highlights**
+- Random Forest multiclass classification and Isolation Forest anomaly detection.
+- Explainable rule signals and configurable composite risk prioritisation.
+- Synthetic indicator-of-compromise correlation using documentation-only IP ranges.
+- MITRE ATT&CK technique context and grouped incident case management.
+- Interactive SOC command centre, network relationship graph and threat-hunting workspace.
+- FastAPI scoring endpoints, reproducible synthetic telemetry and automated tests.
+
+<p>
+  <a href="https://github.com/trevorsixey-svg/ai-cybersecurity-threat-intelligence"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
+  <img src="https://img.shields.io/badge/Live%20Dashboard-Deployment%20pending-64748B?style=flat-square" alt="Deployment pending">
+</p>
+
+---
+
 ## Technical toolkit
 
 <p>
