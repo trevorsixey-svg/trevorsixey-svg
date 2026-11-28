@@ -1,0 +1,147 @@
+<!--
+  Profile README for github.com/trevorsixey-svg
+  Focus: applied AI, machine learning, analytics and software engineering.
+-->
+
+<div align="center">
+
+# TrevorSixey
+
+### Applied AI · Machine Learning · Data Science · Software Engineering
+
+Building reproducible analytical systems and practical AI applications — from model evaluation and statistical learning to MLOps and model governance.
+
+<p>
+  <a href="https://github.com/trevorsixey-svg"><img src="https://img.shields.io/badge/GitHub-trevorsixey--svg-181717?style=for-the-badge&logo=github" alt="GitHub"></a>
+  <a href="https://trevorsixey-ai-evaluation.streamlit.app"><img src="https://img.shields.io/badge/Portfolio-4%20Live%20Demos-16877F?style=for-the-badge&logo=streamlit&logoColor=white" alt="Live portfolio"></a>
+</p>
+
+</div>
+
+---
+
+## About
+
+I develop Python-based applications that combine analytical methods, machine learning and software engineering. My portfolio focuses on making technical workflows understandable and reproducible: validating data, selecting and evaluating models, exposing results through interactive applications, and documenting limitations and responsible-use considerations.
+
+My current project work spans:
+
+- **Applied AI and evaluation:** structured assessment of AI-generated responses, reviewer agreement and quality-assurance workflows.
+- **Statistical analysis and predictive modelling:** exploratory analysis, adjusted statistical inference, temporal model evaluation and risk exploration.
+- **Financial analytics:** rare-event classification, transparent transaction-audit rules and human-review prioritisation.
+- **MLOps and governance:** reproducible training, validation gates, experiment tracking, inference APIs and drift screening.
+
+I aim to build systems that are not only demonstrable, but also documented, testable and clear about their assumptions.
+
+## Featured engineering projects
+
+### 01 · AI Evaluation & Quality Assurance Workbench
+
+A human-centred workspace for evaluating AI-generated responses and recording evidence-led quality decisions.
+
+**Engineering highlights**
+- Configurable multi-dimensional evaluation rubric and weighted scoring.
+- Review queue, model/version comparisons and reviewer-agreement analysis.
+- Quadratic weighted Cohen's kappa for matched reviewer ratings.
+- Quality-assurance diagnostics and structured CSV/JSON exports.
+- Modular Python implementation, automated tests and CI.
+
+<p>
+  <a href="https://trevorsixey-ai-evaluation.streamlit.app"><img src="https://img.shields.io/badge/Live%20Application-Open-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="Live application"></a>
+  <a href="https://github.com/trevorsixey-svg/ai-evaluation-qa-toolkit"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
+</p>
+
+### 02 · Advanced Data Analytics & Predictive Modelling
+
+An end-to-end analytical workflow combining exploratory analysis, adjusted statistical inference and temporal machine learning on a reproducible synthetic subscription dataset.
+
+**Engineering highlights**
+- Data validation, exploratory summaries and segmentation.
+- Adjusted binomial GLM with HC3 robust standard errors.
+- Chronological training, validation and test partitions.
+- Comparative predictive modelling and calibration diagnostics.
+- Interactive churn-risk exploration and downloadable analytical outputs.
+
+<p>
+  <a href="https://data-analytics-predictive-modelling-hujhha6c72unu37turjjf5.streamlit.app"><img src="https://img.shields.io/badge/Live%20Dashboard-Open-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="Live dashboard"></a>
+  <a href="https://github.com/trevorsixey-svg/data-analytics-predictive-modelling"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
+</p>
+
+### 03 · Banking Transaction Audit & Fraud-Risk Intelligence
+
+A rare-event analytics workbench for transaction-risk prioritisation, combining predictive modelling with transparent audit rules and human-review workflows.
+
+**Engineering highlights**
+- Point-in-time feature engineering and leakage-aware temporal evaluation.
+- Logistic Regression, Random Forest and Extra Trees comparison.
+- Probability calibration and cost-sensitive threshold selection.
+- Seven deterministic audit rules with review reason codes.
+- Permutation importance, PSI drift screening and subgroup diagnostics.
+- Interactive investigation queue and downloadable reports.
+
+<p>
+  <a href="https://banking-audit-fraud-detection-yfjy5mnsfpokxapqcthmdc.streamlit.app"><img src="https://img.shields.io/badge/Live%20Application-Open-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="Live application"></a>
+  <a href="https://github.com/trevorsixey-svg/banking-audit-fraud-detection"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
+</p>
+
+### 04 · Enterprise MLOps & Model Governance Platform
+
+A reproducible model-lifecycle reference implementation covering training, validation, governance decisions, inference and monitoring.
+
+**Engineering highlights**
+- Synthetic data generation and schema validation.
+- Scikit-learn training pipeline with preprocessing encapsulated in the estimator.
+- Chronological train/validation/test evaluation and explicit validation gates.
+- MLflow experiment tracking and conditional model registration when a tracking server is configured.
+- FastAPI prediction, health and readiness endpoints.
+- PSI-based feature-drift screening and a Streamlit governance console.
+- Docker Compose reference stack and GitHub Actions CI.
+
+<p>
+  <a href="https://enterprise-mlops-model-governance-h7qdjdxnneqz6jkhvtbfsd.streamlit.app"><img src="https://img.shields.io/badge/Live%20Dashboard-Open-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="Live dashboard"></a>
+  <a href="https://github.com/trevorsixey-svg/enterprise-mlops-model-governance"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
+</p>
+
+---
+
+## Technical toolkit
+
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white" alt="Pandas">
+  <img src="https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white" alt="NumPy">
+  <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white" alt="scikit-learn">
+  <img src="https://img.shields.io/badge/Statsmodels-3A6EA5?style=flat-square" alt="Statsmodels">
+  <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit">
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/MLflow-0194E2?style=flat-square&logo=mlflow&logoColor=white" alt="MLflow">
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker">
+  <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions">
+  <img src="https://img.shields.io/badge/Plotly-3F4F75?style=flat-square&logo=plotly&logoColor=white" alt="Plotly">
+  <img src="https://img.shields.io/badge/Pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white" alt="Pytest">
+</p>
+
+**Methods and practices:** exploratory data analysis · statistical inference · classification · temporal validation · probability calibration · threshold optimisation · model diagnostics · feature-drift screening · API development · automated testing · reproducible workflows · model documentation.
+
+## Engineering principles
+
+- **Reproducibility:** deterministic seeds, documented setup instructions and explicit data-generation workflows.
+- **Evaluation discipline:** validation and test data are treated separately; metrics are interpreted in context.
+- **Maintainability:** modular code, clear interfaces, configuration and automated tests.
+- **Transparency:** assumptions, limitations and intended-use boundaries are documented.
+- **Responsible AI:** synthetic demonstrations are labelled clearly; model scores are not presented as proof or as substitutes for appropriate human judgement.
+
+## Current direction
+
+Continuing to develop deeper capability in production-oriented machine learning, model lifecycle engineering, distributed data systems and reliable analytical software.
+
+## Explore the repositories
+
+- [All public repositories](https://github.com/trevorsixey-svg?tab=repositories)
+- [GitHub activity](https://github.com/trevorsixey-svg)
+
+<div align="center">
+
+*Thanks for visiting. Explore the repositories for source code, technical documentation, tests and reproducible demonstrations.*
+
+</div>
