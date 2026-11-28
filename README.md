@@ -119,6 +119,22 @@ A reproducible event-ingestion and lakehouse project demonstrating Kafka integra
   <a href="https://distributed-data-engineering-platform-txm65vhyk9jnyhh3ekvbje.streamlit.app/"><img src="https://img.shields.io/badge/Live%20Dashboard-Open-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="Live dashboard"></a>
 </p>
 
+### 06 · CIVICSHIELD — Nairobi Urban Resilience Digital Twin
+
+A lightweight urban resilience research demonstrator that models a synthetic Nairobi-inspired road network, applies flood and road-closure scenarios, evaluates critical-facility accessibility and ranks response priorities.
+
+**Engineering highlights**
+- Reproducible graph-based city network and synthetic critical facilities.
+- Scenario engine for flood exposure, road closures and compound disruptions.
+- Shortest-path accessibility analysis from response stations to hospitals, shelters and critical sites.
+- Baseline-versus-disrupted resilience indicators and downloadable reports.
+- Streamlit command centre, automated tests and GitHub Actions CI.
+
+<p>
+  <a href="https://github.com/trevorsixey-svg/civicshield-nairobi-urban-resilience"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
+  <img src="https://img.shields.io/badge/Live%20Dashboard-Deployment%20pending-64748B?style=flat-square" alt="Deployment pending">
+</p>
+
 ---
 
 ## Technical toolkit
