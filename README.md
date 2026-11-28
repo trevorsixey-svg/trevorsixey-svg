@@ -135,6 +135,23 @@ A lightweight urban resilience research demonstrator that models a synthetic Nai
   <img src="https://img.shields.io/badge/Live%20Dashboard-Deployment%20pending-64748B?style=flat-square" alt="Deployment pending">
 </p>
 
+### 06 · CIVICSHIELD — Nairobi Urban Resilience Digital Twin
+
+An interactive synthetic-city digital twin for controlled urban flood disruption, network accessibility, emergency dispatch and resilience-strategy comparison.
+
+**Engineering highlights**
+- Deterministic 160-node synthetic Nairobi-situated road network and facility inventory.
+- Spatial flood severity and road-closure modelling.
+- NetworkX shortest-path routing and hospital accessibility metrics.
+- SimPy discrete-event emergency dispatch with ambulance queueing.
+- Comparative evaluation of targeted drainage and emergency-corridor strategies.
+- Transparent multi-criteria ranking, Streamlit command centre, tests and CI.
+
+<p>
+  <a href="https://github.com/trevorsixey-svg/civicshield-nairobi-urban-resilience"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
+  <img src="https://img.shields.io/badge/Streamlit-Deployment%20pending-64748B?style=flat-square&logo=streamlit" alt="Deployment pending">
+</p>
+
 ---
 
 ## Technical toolkit
