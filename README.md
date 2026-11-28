@@ -13,7 +13,7 @@ Building reproducible analytical systems and practical AI applications — from 
 
 <p>
   <a href="https://github.com/trevorsixey-svg"><img src="https://img.shields.io/badge/GitHub-trevorsixey--svg-181717?style=for-the-badge&logo=github" alt="GitHub"></a>
-  <a href="https://trevorsixey-ai-evaluation.streamlit.app"><img src="https://img.shields.io/badge/Portfolio-6%20Live%20Demos-16877F?style=for-the-badge&logo=streamlit&logoColor=white" alt="Live portfolio"></a>
+  <a href="https://trevorsixey-ai-evaluation.streamlit.app"><img src="https://img.shields.io/badge/Portfolio-7%20Flagship%20Projects-16877F?style=for-the-badge&logo=streamlit&logoColor=white" alt="Live portfolio"></a>
 </p>
 
 </div>
@@ -135,6 +135,25 @@ An interactive, research-oriented digital twin that simulates synthetic Nairobi-
 <p>
   <a href="https://civicshield-nairobi-urban-resilience-egjyu9p2qdovkbzmwnj7nq.streamlit.app/"><img src="https://img.shields.io/badge/Live%20Dashboard-Open-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="Live dashboard"></a>
   <a href="https://github.com/trevorsixey-svg/civicshield-nairobi-urban-resilience"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
+</p>
+
+---
+
+### 07 · FEDERATE AI — Privacy-Preserving Collaborative Intelligence
+
+A reproducible federated-learning research platform for collaborative model training across distributed data-owning clients without pooling raw training records.
+
+**Engineering highlights**
+- FedAvg and FedProx optimisation with Dirichlet-controlled client heterogeneity.
+- Per-example gradient clipping and Gaussian perturbation.
+- Explicit Gaussian RDP accounting assumptions without sampling amplification.
+- Pairwise mask-cancellation demonstration, clearly distinguished from cryptographic secure aggregation.
+- Centralised benchmark, communication-round convergence and privacy–utility analysis.
+- Premium Streamlit research workbench, reproducible experiments and automated tests.
+
+<p>
+  <a href="https://github.com/trevorsixey-svg/federated-learning-privacy-platform"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
+  <img src="https://img.shields.io/badge/Live%20Dashboard-Deployment%20pending-64748B?style=flat-square" alt="Deployment pending">
 </p>
 
 ---
