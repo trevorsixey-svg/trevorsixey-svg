@@ -218,8 +218,8 @@ An integrated decision-support platform combining predictive churn modelling, cr
 - Monte Carlo revenue and operating-profit scenario analysis.
 - SciPy HiGHS linear-programming budget allocation with explicit channel constraints.
 - FastAPI service, Streamlit executive workspace, SQLite decision archive and Docker configuration.
-- 18 automated tests and Ruff lint checks passing across Python 3.11, 3.12 and 3.13.
-- Dedicated Next.js enterprise workspace with predictive, causal, Bayesian, forecasting, scenario, optimisation and decision-archive modules.
+- 30 automated tests and Ruff lint checks passing across Python 3.11, 3.12 and 3.13.
+- Dedicated Next.js enterprise workspace with a validated CSV/XLSX dataset library, three-model churn comparison, customer-level holdout risk, AIPW analysis, configurable forecasting, Monte Carlo scenario comparison, adjustable budget constraints and decision archive.
 
 <p>
   <a href="https://github.com/trevorsixey-svg/orion-enterprise-decision-intelligence/tree/main/frontend"><img src="https://img.shields.io/badge/SaaS%20Frontend-Next.js-111827?style=flat-square&logo=nextdotjs" alt="ORION SaaS frontend"></a>
