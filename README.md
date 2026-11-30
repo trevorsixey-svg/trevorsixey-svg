@@ -13,7 +13,7 @@ Building reproducible analytical systems and practical AI applications — from 
 
 <p>
   <a href="https://github.com/trevorsixey-svg"><img src="https://img.shields.io/badge/GitHub-trevorsixey--svg-181717?style=for-the-badge&logo=github" alt="GitHub"></a>
-  <a href="https://trevorsixey-ai-evaluation.streamlit.app"><img src="https://img.shields.io/badge/Portfolio-7%20Flagship%20Projects-16877F?style=for-the-badge&logo=streamlit&logoColor=white" alt="Live portfolio"></a>
+  <a href="https://trevorsixey-ai-evaluation.streamlit.app"><img src="https://img.shields.io/badge/Portfolio-9%20Flagship%20Projects-16877F?style=for-the-badge&logo=streamlit&logoColor=white" alt="Live portfolio"></a>
 </p>
 
 </div>
@@ -30,6 +30,7 @@ My current project work spans:
 - **Statistical analysis and predictive modelling:** exploratory analysis, adjusted statistical inference, temporal model evaluation and risk exploration.
 - **Financial analytics:** rare-event classification, transparent transaction-audit rules and human-review prioritisation.
 - **MLOps and governance:** reproducible training, validation gates, experiment tracking, inference APIs and drift screening.
+- **Multi-agent research intelligence:** coordinated scholarly discovery, evidence retrieval, source traceability, critical review and citation auditing.
 
 I aim to build systems that are not only demonstrable, but also documented, testable and clear about their assumptions.
 
@@ -173,6 +174,27 @@ An explainable defensive security analytics workbench combining supervised intru
 <p>
   <a href="https://github.com/trevorsixey-svg/ai-cybersecurity-threat-intelligence"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
   <img src="https://img.shields.io/badge/Live%20Dashboard-Deployment%20pending-64748B?style=flat-square" alt="Deployment pending">
+</p>
+
+---
+
+
+### 09 · AUTONOMOUS RESEARCH LAB — Multi-Agent AI Research & Evidence Intelligence
+
+A coordinated research workbench for scholarly discovery, document analysis, evidence retrieval, critical review and citation auditing, built around an observable LangGraph workflow.
+
+**Engineering highlights**
+- LangGraph orchestration across research planning, discovery, evidence retrieval, critical review, synthesis and citation audit.
+- Live scholarly metadata discovery through the OpenAlex works API, alongside local PDF, TXT and Markdown document ingestion.
+- TF-IDF evidence ranking with source-linked excerpts and transparent provenance labels.
+- Citation-marker integrity checks that distinguish scholarly records, local documents and synthetic demonstration records.
+- Persistent SQLite research history, agent execution events and a FastAPI REST interface.
+- Streamlit research workspace, evidence inspection, run history and governance views.
+- Deterministic demonstration mode, optional model-assisted synthesis, Docker configuration and automated CI.
+
+<p>
+  <a href="https://autonomous-multi-agent-ai-research-lab-duf6guwddhqxlem6hvuzvq.streamlit.app/"><img src="https://img.shields.io/badge/Live%20Application-Open-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="Live application"></a>
+  <a href="https://github.com/trevorsixey-svg/autonomous-multi-agent-ai-research-lab"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
 </p>
 
 ---
