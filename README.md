@@ -13,7 +13,7 @@ Building reproducible analytical systems and practical AI applications — from 
 
 <p>
   <a href="https://github.com/trevorsixey-svg"><img src="https://img.shields.io/badge/GitHub-trevorsixey--svg-181717?style=for-the-badge&logo=github" alt="GitHub"></a>
-  <a href="https://trevorsixey-ai-evaluation.streamlit.app"><img src="https://img.shields.io/badge/Portfolio-9%20Flagship%20Projects-16877F?style=for-the-badge&logo=streamlit&logoColor=white" alt="Live portfolio"></a>
+  <a href="https://trevorsixey-ai-evaluation.streamlit.app"><img src="https://img.shields.io/badge/Portfolio-10%20Flagship%20Projects-16877F?style=for-the-badge&logo=streamlit&logoColor=white" alt="Live portfolio"></a>
 </p>
 
 </div>
@@ -195,6 +195,29 @@ A coordinated research workbench for scholarly discovery, document analysis, evi
 <p>
   <a href="https://autonomous-multi-agent-ai-research-lab-duf6guwddhqxlem6hvuzvq.streamlit.app/"><img src="https://img.shields.io/badge/Live%20Application-Open-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="Live application"></a>
   <a href="https://github.com/trevorsixey-svg/autonomous-multi-agent-ai-research-lab"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
+</p>
+
+---
+
+
+### 10 · ORION AI — Enterprise Decision Intelligence & Causal Analytics
+
+An integrated decision-support platform combining predictive churn modelling, cross-fitted causal treatment-effect estimation, revenue forecasting, Bayesian experimentation, Monte Carlo scenario simulation and constrained resource allocation.
+
+**Engineering highlights**
+- Random Forest churn classifier with stratified holdout evaluation and permutation-based feature importance.
+- Cross-fitted augmented inverse-probability weighting (AIPW), bootstrap confidence intervals and covariate-balance diagnostics.
+- Recursive Ridge revenue forecasting with chronological holdout validation and seasonal-naive benchmark.
+- Beta-Binomial Bayesian experiment comparison and posterior probability of improvement.
+- Monte Carlo revenue and operating-profit scenario analysis.
+- SciPy HiGHS linear-programming budget allocation with explicit channel constraints.
+- FastAPI service, Streamlit executive workspace, SQLite decision archive and Docker configuration.
+- 18 automated tests and Ruff lint checks passing across Python 3.11, 3.12 and 3.13.
+
+<p>
+  <a href="https://github.com/trevorsixey-svg/orion-enterprise-decision-intelligence"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
+  <a href="https://github.com/trevorsixey-svg/orion-enterprise-decision-intelligence/actions"><img src="https://github.com/trevorsixey-svg/orion-enterprise-decision-intelligence/actions/workflows/ci.yml/badge.svg" alt="GitHub Actions CI"></a>
+  <img src="https://img.shields.io/badge/Live%20Dashboard-Deployment%20pending-64748B?style=flat-square" alt="Deployment pending">
 </p>
 
 ---
