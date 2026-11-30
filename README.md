@@ -170,8 +170,11 @@ An explainable defensive security analytics workbench combining supervised intru
 - MITRE ATT&CK technique context and grouped incident case management.
 - Interactive SOC command centre, network relationship graph and threat-hunting workspace.
 - FastAPI scoring endpoints, reproducible synthetic telemetry and automated tests.
+- Dedicated Next.js SOC frontend with command centre, threat hunting, incident queue, IOC intelligence and flow-scoring laboratory.
 
 <p>
+  <a href="https://github.com/trevorsixey-svg/ai-cybersecurity-threat-intelligence/tree/main/frontend"><img src="https://img.shields.io/badge/SaaS%20Frontend-Next.js-111827?style=flat-square&logo=nextdotjs" alt="SENTINEL SaaS frontend"></a>
+  <a href="https://github.com/trevorsixey-svg/ai-cybersecurity-threat-intelligence/actions/workflows/frontend.yml"><img src="https://github.com/trevorsixey-svg/ai-cybersecurity-threat-intelligence/actions/workflows/frontend.yml/badge.svg" alt="SENTINEL frontend CI"></a>
   <a href="https://github.com/trevorsixey-svg/ai-cybersecurity-threat-intelligence"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
   <img src="https://img.shields.io/badge/Live%20Dashboard-Deployment%20pending-64748B?style=flat-square" alt="Deployment pending">
 </p>
@@ -190,9 +193,12 @@ A coordinated research workbench for scholarly discovery, document analysis, evi
 - Citation-marker integrity checks that distinguish scholarly records, local documents and synthetic demonstration records.
 - Persistent SQLite research history, agent execution events and a FastAPI REST interface.
 - Streamlit research workspace, evidence inspection, run history and governance views.
+- Dedicated Next.js research workspace with new-run creation, agent timelines, source library, evidence review and citation audit.
 - Deterministic demonstration mode, optional model-assisted synthesis, Docker configuration and automated CI.
 
 <p>
+  <a href="https://github.com/trevorsixey-svg/autonomous-multi-agent-ai-research-lab/tree/main/frontend"><img src="https://img.shields.io/badge/SaaS%20Frontend-Next.js-111827?style=flat-square&logo=nextdotjs" alt="Research Lab SaaS frontend"></a>
+  <a href="https://github.com/trevorsixey-svg/autonomous-multi-agent-ai-research-lab/actions/workflows/frontend.yml"><img src="https://github.com/trevorsixey-svg/autonomous-multi-agent-ai-research-lab/actions/workflows/frontend.yml/badge.svg" alt="Research frontend CI"></a>
   <a href="https://autonomous-multi-agent-ai-research-lab-duf6guwddhqxlem6hvuzvq.streamlit.app/"><img src="https://img.shields.io/badge/Live%20Application-Open-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="Live application"></a>
   <a href="https://github.com/trevorsixey-svg/autonomous-multi-agent-ai-research-lab"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
 </p>
@@ -213,8 +219,11 @@ An integrated decision-support platform combining predictive churn modelling, cr
 - SciPy HiGHS linear-programming budget allocation with explicit channel constraints.
 - FastAPI service, Streamlit executive workspace, SQLite decision archive and Docker configuration.
 - 18 automated tests and Ruff lint checks passing across Python 3.11, 3.12 and 3.13.
+- Dedicated Next.js enterprise workspace with predictive, causal, Bayesian, forecasting, scenario, optimisation and decision-archive modules.
 
 <p>
+  <a href="https://github.com/trevorsixey-svg/orion-enterprise-decision-intelligence/tree/main/frontend"><img src="https://img.shields.io/badge/SaaS%20Frontend-Next.js-111827?style=flat-square&logo=nextdotjs" alt="ORION SaaS frontend"></a>
+  <a href="https://github.com/trevorsixey-svg/orion-enterprise-decision-intelligence/actions/workflows/frontend.yml"><img src="https://github.com/trevorsixey-svg/orion-enterprise-decision-intelligence/actions/workflows/frontend.yml/badge.svg" alt="ORION frontend CI"></a>
   <a href="https://github.com/trevorsixey-svg/orion-enterprise-decision-intelligence"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
   <a href="https://github.com/trevorsixey-svg/orion-enterprise-decision-intelligence/actions"><img src="https://github.com/trevorsixey-svg/orion-enterprise-decision-intelligence/actions/workflows/ci.yml/badge.svg" alt="GitHub Actions CI"></a>
   <img src="https://img.shields.io/badge/Live%20Dashboard-Deployment%20pending-64748B?style=flat-square" alt="Deployment pending">
