@@ -41,11 +41,12 @@ I aim to build systems that are not only demonstrable, but also documented, test
 A human-centred workspace for evaluating AI-generated responses and recording evidence-led quality decisions.
 
 **Engineering highlights**
-- Configurable multi-dimensional evaluation rubric and weighted scoring.
-- Review queue, model/version comparisons and reviewer-agreement analysis.
-- Quadratic weighted Cohen's kappa for matched reviewer ratings.
-- Quality-assurance diagnostics and structured CSV/JSON exports.
-- Modular Python implementation, automated tests and CI.
+- Six-dimension rubric with task-oriented presets and custom normalised weights.
+- Searchable review queue filtered by model, task category and completion status.
+- Exact-prompt and task-category matched model/version comparisons.
+- Reviewer agreement, panel-median alignment heatmaps and adjudication notes.
+- Spreadsheet-safe CSV, detailed JSON and print-ready HTML reports.
+- 34 passing tests across Python 3.11, 3.12 and 3.13, plus Ruff lint checks.
 
 <p>
   <a href="https://trevorsixey-ai-evaluation.streamlit.app"><img src="https://img.shields.io/badge/Live%20Application-Open-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="Live application"></a>
@@ -61,7 +62,8 @@ An end-to-end analytical workflow combining exploratory analysis, adjusted stati
 - Adjusted binomial GLM with HC3 robust standard errors.
 - Chronological training, validation and test partitions.
 - Comparative predictive modelling and calibration diagnostics.
-- Interactive churn-risk exploration and downloadable analytical outputs.
+- Interactive churn-risk exploration with cohort filters, threshold diagnostics and review-capacity simulation.
+- Downloadable filtered cohorts and capacity-ranked review queues.
 
 <p>
   <a href="https://data-analytics-predictive-modelling-hujhha6c72unu37turjjf5.streamlit.app"><img src="https://img.shields.io/badge/Live%20Dashboard-Open-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="Live dashboard"></a>
@@ -78,7 +80,8 @@ A rare-event analytics workbench for transaction-risk prioritisation, combining 
 - Probability calibration and cost-sensitive threshold selection.
 - Seven deterministic audit rules with review reason codes.
 - Permutation importance, PSI drift screening and subgroup diagnostics.
-- Interactive investigation queue and downloadable reports.
+- Filterable transaction investigation queue with point-in-time transaction context and deterministic audit-rule evidence.
+- Structured JSON review packets and filtered CSV exports for human investigation.
 
 <p>
   <a href="https://banking-audit-fraud-detection-yfjy5mnsfpokxapqcthmdc.streamlit.app"><img src="https://img.shields.io/badge/Live%20Application-Open-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="Live application"></a>
@@ -96,6 +99,8 @@ A reproducible model-lifecycle reference implementation covering training, valid
 - MLflow experiment tracking and conditional model registration when a tracking server is configured.
 - FastAPI prediction, health and readiness endpoints.
 - PSI-based feature-drift screening and a Streamlit governance console.
+- Offline prediction-monitoring workspace with threshold, alert-rate, precision, recall and specificity diagnostics.
+- Configurable synthetic feature-drift stress tests with reference-versus-shifted distribution comparisons.
 - Docker Compose reference stack and GitHub Actions CI.
 
 <p>
@@ -114,6 +119,8 @@ A reproducible event-ingestion and lakehouse project demonstrating Kafka integra
 - DuckDB SQL over Parquet, with a Streamlit dashboard.
 - Optional PySpark aggregation, MinIO object storage and Airflow orchestration.
 - Benchmark protocol, automated tests and GitHub Actions CI.
+- Immutable run-scoped Bronze/Silver/Gold snapshots with SHA-256 artifact fingerprints.
+- Append-only run history, quality/duration trends and selected-run lineage inspection.
 
 <p>
   <a href="https://github.com/trevorsixey-svg/distributed-data-engineering-platform"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
@@ -131,6 +138,7 @@ An interactive, research-oriented digital twin that simulates synthetic Nairobi-
 - SimPy discrete-event emergency dispatch with ambulance capacity and queueing.
 - Comparative strategies: no intervention, targeted drainage and emergency-corridor clearance.
 - Transparent multi-criteria ranking, resilience indicators and downloadable scenario reports.
+- Matched rainfall-intensity sensitivity experiments, intervention robustness rankings and strategy-by-hazard heatmaps.
 - Streamlit command centre, automated tests and GitHub Actions CI.
 
 <p>
@@ -150,6 +158,7 @@ A reproducible federated-learning research platform for collaborative model trai
 - Explicit Gaussian RDP accounting assumptions without sampling amplification.
 - Pairwise mask-cancellation demonstration, clearly distinguished from cryptographic secure aggregation.
 - Centralised benchmark, communication-round convergence and privacy–utility analysis.
+- Matched Gaussian-noise privacy–utility sweeps with accuracy, F1, ROC-AUC, Brier score and simulator epsilon estimates.
 - Premium Streamlit research workbench, reproducible experiments and automated tests.
 
 <p>
@@ -169,6 +178,8 @@ An explainable defensive security analytics workbench combining supervised intru
 - Synthetic indicator-of-compromise correlation using documentation-only IP ranges.
 - MITRE ATT&CK technique context and grouped incident case management.
 - Interactive SOC command centre, network relationship graph and threat-hunting workspace.
+- Source-IP filtering and event-level evidence drill-down across model, anomaly, rule, IOC and ATT&CK signals.
+- Expanded evidence exports with spreadsheet-formula protection.
 - FastAPI scoring endpoints, reproducible synthetic telemetry and automated tests.
 - Dedicated Next.js SOC frontend with command centre, threat hunting, incident queue, IOC intelligence and flow-scoring laboratory.
 
@@ -195,6 +206,8 @@ A coordinated research workbench for scholarly discovery, document analysis, evi
 - Streamlit research workspace, evidence inspection, run history and governance views.
 - Dedicated Next.js research workspace with new-run creation, agent timelines, source library, evidence review and citation audit.
 - Deterministic demonstration mode, optional model-assisted synthesis, Docker configuration and automated CI.
+- Print-ready HTML and complete JSON research-report exports.
+- Searchable run history, source-library filters and side-by-side comparison of saved research runs.
 
 <p>
   <a href="https://github.com/trevorsixey-svg/autonomous-multi-agent-ai-research-lab/tree/main/frontend"><img src="https://img.shields.io/badge/SaaS%20Frontend-Next.js-111827?style=flat-square&logo=nextdotjs" alt="Research Lab SaaS frontend"></a>
@@ -220,6 +233,7 @@ An integrated decision-support platform combining predictive churn modelling, cr
 - FastAPI service, Streamlit executive workspace, SQLite decision archive and Docker configuration.
 - 31 automated tests and Ruff lint checks passing across Python 3.11, 3.12 and 3.13.
 - Dedicated Next.js enterprise workspace with a validated CSV/XLSX dataset library, three-model churn comparison, customer-level holdout risk, AIPW analysis, configurable forecasting, Monte Carlo scenario comparison, adjustable budget constraints and decision archive.
+- Executive customer-cohort insights, summary-only HTML/Excel reporting and a decision-governance workflow with ownership, review status and audit history.
 
 <p>
   <a href="https://github.com/trevorsixey-svg/orion-enterprise-decision-intelligence/tree/main/frontend"><img src="https://img.shields.io/badge/SaaS%20Frontend-Next.js-111827?style=flat-square&logo=nextdotjs" alt="ORION SaaS frontend"></a>
