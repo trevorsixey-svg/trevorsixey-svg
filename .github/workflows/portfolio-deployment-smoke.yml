@@ -13,54 +13,61 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: portfolio-deployment-smoke
+  cancel-in-progress: true
+
 jobs:
   streamlit-health:
-    name: Check public Streamlit deployments
+    name: ${{ matrix.project }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: AI Evaluation QA
+            url: https://trevorsixey-ai-evaluation.streamlit.app
+          - project: Advanced Data Analytics
+            url: https://data-analytics-predictive-modelling-hujhha6c72unu37turjjf5.streamlit.app
+          - project: Banking Audit
+            url: https://banking-audit-fraud-detection-yfjy5mnsfpokxapqcthmdc.streamlit.app
+          - project: Enterprise MLOps
+            url: https://enterprise-mlops-model-governance-h7qdjdxnneqz6jkhvtbfsd.streamlit.app
+          - project: Distributed Data Engineering
+            url: https://distributed-data-engineering-platform-txm65vhyk9jnyhh3ekvbje.streamlit.app
+          - project: CIVICSHIELD
+            url: https://civicshield-nairobi-urban-resilience-egjyu9p2qdovkbzmwnj7nq.streamlit.app
+          - project: Autonomous Research Lab
+            url: https://autonomous-multi-agent-ai-research-lab-duf6guwddhqxlem6hvuzvq.streamlit.app
+          - project: ORION AI
+            url: https://orion-enterprise-decision-intelligence-uvgg9dazrf2mgpfxfzdyrq.streamlit.app
     steps:
-      - name: Check application health endpoints
+      - name: Check Streamlit health endpoint
+        env:
+          APP_URL: ${{ matrix.url }}
+          PROJECT: ${{ matrix.project }}
         shell: bash
         run: |
           set +e
-          failures=0
-          total=0
-          summary="$GITHUB_STEP_SUMMARY"
+          error_file="$(mktemp)"
+          code="$(curl --location --silent --show-error --fail --output /dev/null --write-out '%{http_code}' --max-time 45 --retry 2 --retry-all-errors --retry-delay 5 "${APP_URL%/}/_stcore/health" 2>"$error_file")"
+          result=$?
 
-          printf "# Portfolio deployment health check\n\n" >> "$summary"
-          printf "Checks the Streamlit server health endpoint for each published application. A passing health endpoint confirms HTTP availability, not full analytical correctness.\n\n" >> "$summary"
-          printf "| Project | Health endpoint | Result | HTTP |\n|---|---|---:|---:|\n" >> "$summary"
+          {
+            printf "# %s deployment health\n\n" "$PROJECT"
+            printf "| Check | Result | HTTP |\n|---|---:|---:|\n"
+          } >> "$GITHUB_STEP_SUMMARY"
 
-          while IFS='|' read -r project base_url; do
-            [ -z "$project" ] && continue
-            total=$((total + 1))
-            error_file="$(mktemp)"
-            code="$(curl --location --silent --show-error --fail --output /dev/null --write-out '%{http_code}' --max-time 45 --retry 2 --retry-all-errors --retry-delay 5 "${base_url%/}/_stcore/health" 2>"$error_file")"
-            result=$?
-
-            if [ "$result" -eq 0 ] && [ "$code" = "200" ]; then
-              printf "| %s | `/_stcore/health` | PASS | %s |\n" "$project" "$code" >> "$summary"
-              echo "PASS: $project (HTTP $code)"
-            else
-              failures=$((failures + 1))
-              code="${code:-000}"
-              printf "| %s | `/_stcore/health` | FAIL | %s |\n" "$project" "$code" >> "$summary"
-              echo "::warning title=Deployment health check failed::$project returned HTTP $code. $(cat "$error_file")"
-            fi
+          if [ "$result" -eq 0 ] && [ "$code" = "200" ]; then
+            printf "| `/_stcore/health` | PASS | %s |\n" "$code" >> "$GITHUB_STEP_SUMMARY"
+            echo "PASS: $PROJECT returned HTTP $code."
             rm -f "$error_file"
-          done <<'EOF'
-          AI Evaluation QA|https://trevorsixey-ai-evaluation.streamlit.app
-          Advanced Data Analytics|https://data-analytics-predictive-modelling-hujhha6c72unu37turjjf5.streamlit.app
-          Banking Audit|https://banking-audit-fraud-detection-yfjy5mnsfpokxapqcthmdc.streamlit.app
-          Enterprise MLOps|https://enterprise-mlops-model-governance-h7qdjdxnneqz6jkhvtbfsd.streamlit.app
-          Distributed Data Engineering|https://distributed-data-engineering-platform-txm65vhyk9jnyhh3ekvbje.streamlit.app
-          CIVICSHIELD|https://civicshield-nairobi-urban-resilience-egjyu9p2qdovkbzmwnj7nq.streamlit.app
-          Autonomous Research Lab|https://autonomous-multi-agent-ai-research-lab-duf6guwddhqxlem6hvuzvq.streamlit.app
-          ORION AI|https://orion-enterprise-decision-intelligence-uvgg9dazrf2mgpfxfzdyrq.streamlit.app
-          EOF
-
-          printf "\n**Summary:** %s of %s deployment endpoints failed.\n" "$failures" "$total" >> "$summary"
-          if [ "$failures" -gt 0 ]; then
-            exit 1
+            exit 0
           fi
-          echo "All $total Streamlit deployments returned HTTP 200."
+
+          code="${code:-000}"
+          printf "| `/_stcore/health` | FAIL | %s |\n" "$code" >> "$GITHUB_STEP_SUMMARY"
+          echo "::error title=Deployment health check failed::$PROJECT returned HTTP $code. $(cat "$error_file")"
+          rm -f "$error_file"
+          exit 1
