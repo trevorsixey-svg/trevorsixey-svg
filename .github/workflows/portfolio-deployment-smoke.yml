@@ -135,9 +135,27 @@ jobs:
                       brand_count = app_frame.locator(".product-brand").count()
                       metric_count = app_frame.locator('[data-testid="stMetric"]').count()
                       page_heading_count = app_frame.locator("h1").count()
+                      sidebar_caption = app_frame.locator('[data-testid="stSidebar"] [data-testid="stCaptionContainer"]')
+                      caption_styles = sidebar_caption.evaluate_all(
+                          "(nodes) => nodes.map(node => ({color: getComputedStyle(node).color, opacity: getComputedStyle(node).opacity}))"
+                      )
+                      radio_label = app_frame.locator('[data-testid="stSidebar"] [data-testid="stRadio"] label p')
+                      radio_color = radio_label.first.evaluate("(node) => getComputedStyle(node).color") if radio_label.count() else "not present"
+                      primary_buttons = app_frame.locator('button[kind="primary"], button[data-testid*="primary"]')
+                      primary_styles = primary_buttons.evaluate_all(
+                          "(nodes) => nodes.map(node => ({color: getComputedStyle(node).color, textFill: getComputedStyle(node).webkitTextFillColor, background: getComputedStyle(node).backgroundImage}))"
+                      )
+                      caption_ok = all(item["color"] == "rgb(83, 101, 122)" and item["opacity"] == "1" for item in caption_styles)
+                      nav_ok = radio_color in {"not present", "rgb(51, 70, 92)", "rgb(18, 59, 112)"}
+                      primary_ok = all(item["color"] == "rgb(255, 255, 255)" and item["textFill"] == "rgb(255, 255, 255)" for item in primary_styles)
+                      contrast_status = "PASS" if caption_ok and nav_ok and primary_ok else "REVIEW"
+                      print("CONTRAST_RESULT:", title, "|", contrast_status,
+                            "| captions:", caption_styles[:4],
+                            "| navigation:", radio_color,
+                            "| primary buttons:", primary_styles[:4])
                       sidebar_is_light = sidebar_bg in {"rgb(255, 255, 255)", "rgba(255, 255, 255, 1)"}
                       hero_is_branded = "rgb(18, 59, 112)" in hero_bg
-                      if sidebar_is_light and hero_is_branded and brand_count > 0 and page_heading_count > 0:
+                      if sidebar_is_light and hero_is_branded and brand_count > 0 and page_heading_count > 0 and contrast_status == "PASS":
                           visual_status = "PASS"
                       else:
                           visual_status = "REVIEW"
