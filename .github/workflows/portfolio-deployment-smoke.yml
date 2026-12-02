@@ -72,8 +72,8 @@ jobs:
               summary.write(f"- Streamlit profile: {profile_url}\n")
               summary.write(f"- Profile HTTP status: {profile_response.status if profile_response else 'no response'}\n")
               summary.write(f"- Applications discovered: {len(apps)}\n\n")
-              summary.write("| Application | Anonymous access | HTTP | Final URL |\n")
-              summary.write("|---|---:|---:|---|\n")
+              summary.write("| Application | Anonymous access | HTTP | Visual shell | Final URL |\\n")
+              summary.write("|---|---:|---:|---:|---|\\n")
 
               if not profile_response or profile_response.status != 200:
                   raise SystemExit("The Streamlit public profile could not be loaded anonymously.")
@@ -87,13 +87,18 @@ jobs:
                   )
                   page = context.new_page()
                   status = "ERROR"
+                  visual_status = "NOT CHECKED"
                   http_status = "—"
                   final_url = item["url"]
                   try:
                       response = page.goto(
                           item["url"], wait_until="domcontentloaded", timeout=60000
                       )
-                      page.wait_for_timeout(3500)
+                      page.wait_for_timeout(5000)
+                      try:
+                          page.locator(".hero").first.wait_for(state="visible", timeout=12000)
+                      except Exception:
+                          pass
                       final_url = page.url
                       http_status = response.status if response else "—"
                       if re.search(r"/-/login|/-/auth/app", final_url, re.I):
@@ -102,12 +107,36 @@ jobs:
                           status = "PUBLIC"
                       else:
                           status = "HTTP ERROR"
+
+                      sidebar_locator = page.locator('[data-testid="stSidebar"]')
+                      hero_locator = page.locator(".hero")
+                      sidebar_bg = sidebar_locator.first.evaluate(
+                          "(node) => getComputedStyle(node).backgroundColor"
+                      ) if sidebar_locator.count() else "missing"
+                      hero_bg = hero_locator.first.evaluate(
+                          "(node) => getComputedStyle(node).backgroundImage"
+                      ) if hero_locator.count() else "missing"
+                      brand_count = page.locator(".product-brand").count()
+                      metric_count = page.locator('[data-testid="stMetric"]').count()
+                      sidebar_is_light = sidebar_bg in {"rgb(255, 255, 255)", "rgba(255, 255, 255, 1)"}
+                      hero_is_blue = "rgb(18, 59, 112)" in hero_bg
+                      if sidebar_is_light and hero_is_blue and brand_count > 0:
+                          visual_status = "PASS"
+                      else:
+                          visual_status = "REVIEW"
+                      print(
+                          "UI_RESULT:", title, "|", visual_status,
+                          "| sidebar:", sidebar_bg,
+                          "| hero:", hero_bg[:240],
+                          "| brand cards:", brand_count,
+                          "| KPI cards:", metric_count,
+                      )
                   except Exception as error:
                       status = "CHECK ERROR"
                       print("BROWSER_ERROR:", title, str(error)[:500])
                   print("APP_RESULT:", title, "|", status, "|", http_status, "|", final_url)
                   summary.write(
-                      f"| {title.replace('|', '/')} | {status} | {http_status} | {final_url} |\n"
+                      f"| {title.replace('|', '/')} | {status} | {http_status} | {visual_status} | {final_url} |\\n"
                   )
                   results.append((title, status, http_status, final_url))
                   context.close()
