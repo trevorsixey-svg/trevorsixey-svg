@@ -44,7 +44,7 @@ jobs:
           - project: ORION AI
             url: https://orion-enterprise-decision-intelligence-uvgg9dazrf2mgpfxfzdyrq.streamlit.app
     steps:
-      - name: Inspect public application response
+      - name: Check anonymous application access
         env:
           APP_URL: ${{ matrix.url }}
           PROJECT: ${{ matrix.project }}
@@ -53,26 +53,37 @@ jobs:
           set +e
           headers="$(mktemp)"
           body="$(mktemp)"
-          code="$(curl --location --max-redirs 5 --user-agent 'Mozilla/5.0 (compatible; PortfolioHealthCheck/1.0)' --silent --show-error --dump-header "$headers" --output "$body" --write-out '%{http_code}' --max-time 30 "${APP_URL%/}/" 2>&1)"
+          error_file="$(mktemp)"
+          code="$(curl --location --max-redirs 5 --user-agent 'Mozilla/5.0 (compatible; PortfolioHealthCheck/1.0)' --silent --show-error --dump-header "$headers" --output "$body" --write-out '%{http_code}' --max-time 30 "${APP_URL%/}/" 2>"$error_file")"
           result=$?
-          location="$(grep -i '^location:' "$headers" | tail -n 1 | tr -d '\r' | cut -d' ' -f2-)"
           bytes="$(wc -c < "$body" | tr -d ' ')"
+          redirects="$(grep -i '^location:' "$headers" | tr -d '\r' | sed 's/^[^:]*:[[:space:]]*//' | paste -sd ' ' -)"
+          login_gate=0
+          if grep -Eqi '/-/auth/app|/-/login' "$headers"; then
+            login_gate=1
+          fi
 
           {
             printf "# %s deployment check\n\n" "$PROJECT"
             printf "| Check | Result | Detail |\n|---|---:|---|\n"
           } >> "$GITHUB_STEP_SUMMARY"
 
+          if [ "$login_gate" -eq 1 ]; then
+            printf "| Anonymous page access | LOGIN REQUIRED | Redirects to Streamlit sign-in |\n" >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning title=Streamlit sign-in required::$PROJECT redirects anonymous visitors to the Streamlit login flow. Check the app's Sharing setting."
+            echo "LOGIN REQUIRED: $PROJECT redirects to Streamlit sign-in. Redirect chain: $redirects"
+            rm -f "$headers" "$body" "$error_file"
+            exit 1
+          fi
+
           if [ "$result" -eq 0 ] && [ "$code" = "200" ] && [ "$bytes" -gt 1000 ]; then
-            printf "| Public page | PASS | HTTP %s, %s bytes |\n" "$code" "$bytes" >> "$GITHUB_STEP_SUMMARY"
-            echo "PASS: $PROJECT served HTTP $code with $bytes bytes."
-            rm -f "$headers" "$body"
+            printf "| Anonymous page access | PASS | HTTP %s, %s bytes |\n" "$code" "$bytes" >> "$GITHUB_STEP_SUMMARY"
+            echo "PASS: $PROJECT served an anonymous page (HTTP $code, $bytes bytes)."
+            rm -f "$headers" "$body" "$error_file"
             exit 0
           fi
 
-          printf "| Public page | FAIL | HTTP %s, %s bytes, last redirect: %s |\n" "$code" "$bytes" "${location:-none}" >> "$GITHUB_STEP_SUMMARY"
-          echo "::error title=Deployment response failed::$PROJECT: HTTP $code, $bytes bytes, last redirect: ${location:-none}. curl result: $result"
-          echo "Response headers:"
-          cat "$headers"
-          rm -f "$headers" "$body"
+          printf "| Anonymous page access | FAIL | HTTP %s, %s bytes |\n" "$code" "$bytes" >> "$GITHUB_STEP_SUMMARY"
+          echo "::error title=Deployment check failed::$PROJECT returned HTTP $code with $bytes bytes. Redirects: $redirects. $(cat "$error_file")"
+          rm -f "$headers" "$body" "$error_file"
           exit 1
