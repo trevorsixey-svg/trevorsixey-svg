@@ -141,6 +141,41 @@ jobs:
                           print("CODE CONTEXT:", js[max(0, position-220):position+420])
           PY
           rm -f "$headers" "$body" "$bundle" /tmp/routes-CSGpNduz.js /tmp/page-CSar2LvL.js /tmp/index-CDJ3nEJ8.js /tmp/profile-CTLbLt-_.js /tmp/ProfilePage-yXoq2DBP.js /tmp/updateUserAppVisibilityInProfilePage-BTT9kC39.js
+          python -m pip install --quiet playwright
+          python -m playwright install chromium
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+
+          profile_url = "https://share.streamlit.io/user/trevorsixey-svg"
+          with sync_playwright() as playwright:
+              browser = playwright.chromium.launch(
+                  headless=True,
+                  args=["--no-sandbox", "--disable-dev-shm-usage"],
+              )
+              page = browser.new_page(
+                  user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
+              )
+              response = page.goto(profile_url, wait_until="domcontentloaded", timeout=60000)
+              page.wait_for_timeout(8000)
+              links = page.locator('a[href*=".streamlit.app"]').evaluate_all(
+                  "(nodes) => nodes.map(node => ({title: (node.innerText || node.getAttribute('aria-label') || '').trim(), url: node.href}))"
+              )
+              print("BROWSER PROFILE HTTP:", response.status if response else "no response")
+              print("BROWSER PROFILE TITLE:", page.title())
+              print("BROWSER APP LINKS:", len(links))
+              for item in links:
+                  print("STREAMLIT PROFILE APP:", item["title"], "|", item["url"])
+              if not links:
+                  print("PROFILE VISIBLE TEXT:", (page.locator("body").inner_text() or "")[:3000])
+              with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+                  summary.write("\\n## Browser-rendered Streamlit profile apps\\n\\n")
+                  if links:
+                      for item in links:
+                          summary.write(f"- {item['title'] or 'Streamlit app'}: {item['url']}\\n")
+                  else:
+                      summary.write("No app links were rendered on the public profile.\\n")
+              browser.close()
+          PY
   streamlit-health:
     name: ${{ matrix.project }}
     runs-on: ubuntu-latest
