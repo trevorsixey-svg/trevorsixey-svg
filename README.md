@@ -14,6 +14,7 @@ Building reproducible analytical systems and practical AI applications — from 
 <p>
   <a href="https://github.com/trevorsixey-svg"><img src="https://img.shields.io/badge/GitHub-trevorsixey--svg-181717?style=for-the-badge&logo=github" alt="GitHub"></a>
   <a href="https://trevorsixey-ai-evaluation.streamlit.app"><img src="https://img.shields.io/badge/Portfolio-10%20Flagship%20Projects-16877F?style=for-the-badge&logo=streamlit&logoColor=white" alt="Live portfolio"></a>
+  <a href="https://github.com/trevorsixey-svg/trevorsixey-svg/actions/workflows/portfolio-deployment-smoke.yml"><img src="https://github.com/trevorsixey-svg/trevorsixey-svg/actions/workflows/portfolio-deployment-smoke.yml/badge.svg" alt="Portfolio deployment health checks"></a>
 </p>
 
 </div>
@@ -163,7 +164,7 @@ A reproducible federated-learning research platform for collaborative model trai
 
 <p>
   <a href="https://github.com/trevorsixey-svg/federated-learning-privacy-platform"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
-  <img src="https://img.shields.io/badge/Live%20Dashboard-Deployment%20pending-64748B?style=flat-square" alt="Deployment pending">
+  <a href="https://share.streamlit.io/deploy?repository=trevorsixey-svg%2Ffederated-learning-privacy-platform&branch=main&mainModule=app.py"><img src="https://img.shields.io/badge/Deploy%20demo-Streamlit%20Cloud-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" alt="Deploy FEDERATE AI demo"></a>
 </p>
 
 ---
@@ -187,7 +188,8 @@ An explainable defensive security analytics workbench combining supervised intru
   <a href="https://github.com/trevorsixey-svg/ai-cybersecurity-threat-intelligence/tree/main/frontend"><img src="https://img.shields.io/badge/SaaS%20Frontend-Next.js-111827?style=flat-square&logo=nextdotjs" alt="SENTINEL SaaS frontend"></a>
   <a href="https://github.com/trevorsixey-svg/ai-cybersecurity-threat-intelligence/actions/workflows/frontend.yml"><img src="https://github.com/trevorsixey-svg/ai-cybersecurity-threat-intelligence/actions/workflows/frontend.yml/badge.svg" alt="SENTINEL frontend CI"></a>
   <a href="https://github.com/trevorsixey-svg/ai-cybersecurity-threat-intelligence"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
-  <img src="https://img.shields.io/badge/Live%20Dashboard-Deployment%20pending-64748B?style=flat-square" alt="Deployment pending">
+  <a href="https://share.streamlit.io/deploy?repository=trevorsixey-svg%2Fai-cybersecurity-threat-intelligence&branch=main&mainModule=app.py"><img src="https://img.shields.io/badge/Deploy%20demo-Streamlit%20Cloud-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" alt="Deploy SENTINEL AI demo"></a>
+  <img src="https://img.shields.io/badge/Next.js%20frontend-Deployment%20pending-64748B?style=flat-square" alt="Next.js frontend deployment pending">
 </p>
 
 ---
@@ -214,6 +216,7 @@ A coordinated research workbench for scholarly discovery, document analysis, evi
   <a href="https://github.com/trevorsixey-svg/autonomous-multi-agent-ai-research-lab/actions/workflows/frontend.yml"><img src="https://github.com/trevorsixey-svg/autonomous-multi-agent-ai-research-lab/actions/workflows/frontend.yml/badge.svg" alt="Research frontend CI"></a>
   <a href="https://autonomous-multi-agent-ai-research-lab-duf6guwddhqxlem6hvuzvq.streamlit.app/"><img src="https://img.shields.io/badge/Live%20Application-Open-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="Live application"></a>
   <a href="https://github.com/trevorsixey-svg/autonomous-multi-agent-ai-research-lab"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
+  <img src="https://img.shields.io/badge/Next.js%20frontend-Deployment%20pending-64748B?style=flat-square" alt="Next.js frontend deployment pending">
 </p>
 
 ---
@@ -240,7 +243,8 @@ An integrated decision-support platform combining predictive churn modelling, cr
   <a href="https://github.com/trevorsixey-svg/orion-enterprise-decision-intelligence/actions/workflows/frontend.yml"><img src="https://github.com/trevorsixey-svg/orion-enterprise-decision-intelligence/actions/workflows/frontend.yml/badge.svg" alt="ORION frontend CI"></a>
   <a href="https://github.com/trevorsixey-svg/orion-enterprise-decision-intelligence"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
   <a href="https://github.com/trevorsixey-svg/orion-enterprise-decision-intelligence/actions"><img src="https://github.com/trevorsixey-svg/orion-enterprise-decision-intelligence/actions/workflows/ci.yml/badge.svg" alt="GitHub Actions CI"></a>
-  <img src="https://img.shields.io/badge/Live%20Dashboard-Deployment%20pending-64748B?style=flat-square" alt="Deployment pending">
+  <a href="https://orion-enterprise-decision-intelligence-uvgg9dazrf2mgpfxfzdyrq.streamlit.app/"><img src="https://img.shields.io/badge/Live%20Application-Streamlit-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="ORION AI Streamlit application"></a>
+  <img src="https://img.shields.io/badge/Next.js%20frontend-Deployment%20pending-64748B?style=flat-square" alt="Next.js frontend deployment pending">
 </p>
 
 ---
