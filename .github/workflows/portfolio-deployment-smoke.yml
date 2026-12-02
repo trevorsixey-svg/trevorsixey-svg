@@ -157,9 +157,15 @@ jobs:
               )
               response = page.goto(profile_url, wait_until="domcontentloaded", timeout=60000)
               page.wait_for_timeout(8000)
-              links = page.locator('a[href*=".streamlit.app"]').evaluate_all(
+              raw_links = page.locator('a[href*=".streamlit.app"]').evaluate_all(
                   "(nodes) => nodes.map(node => ({title: (node.innerText || node.getAttribute('aria-label') || '').trim(), url: node.href}))"
               )
+              links_by_url = {}
+              for item in raw_links:
+                  existing = links_by_url.get(item["url"])
+                  if existing is None or (not existing["title"] and item["title"]):
+                      links_by_url[item["url"]] = item
+              links = list(links_by_url.values())
               print("BROWSER PROFILE HTTP:", response.status if response else "no response")
               print("BROWSER PROFILE TITLE:", page.title())
               print("BROWSER APP LINKS:", len(links))
@@ -200,6 +206,10 @@ jobs:
             url: https://autonomous-multi-agent-ai-research-lab-duf6guwddhqxlem6hvuzvq.streamlit.app
           - project: ORION AI
             url: https://orion-enterprise-decision-intelligence-uvgg9dazrf2mgpfxfzdyrq.streamlit.app
+          - project: SENTINEL AI
+            url: https://ai-cybersecurity-threat-intelligence-i6okpmivokind23ewlfcey.streamlit.app
+          - project: FEDERATE AI
+            url: https://federated-learning-privacy-platform-dcxr5s2xpj4utqybhvx7tw.streamlit.app
     steps:
       - name: Check anonymous application access
         env:
