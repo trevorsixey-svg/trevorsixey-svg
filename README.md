@@ -13,7 +13,7 @@ Building reproducible analytical systems and practical AI applications — from 
 
 <p>
   <a href="https://github.com/trevorsixey-svg"><img src="https://img.shields.io/badge/GitHub-trevorsixey--svg-181717?style=for-the-badge&logo=github" alt="GitHub"></a>
-  <a href="https://trevorsixey-ai-evaluation.streamlit.app"><img src="https://img.shields.io/badge/Portfolio-10%20Flagship%20Projects-16877F?style=for-the-badge&logo=streamlit&logoColor=white" alt="Live portfolio"></a>
+  <a href="https://github.com/trevorsixey-svg?tab=repositories"><img src="https://img.shields.io/badge/GitHub%20Portfolio-10%20Flagship%20Projects-16877F?style=for-the-badge&logo=github&logoColor=white" alt="GitHub portfolio"></a>
   <a href="https://github.com/trevorsixey-svg/trevorsixey-svg/actions/workflows/portfolio-deployment-smoke.yml"><img src="https://github.com/trevorsixey-svg/trevorsixey-svg/actions/workflows/portfolio-deployment-smoke.yml/badge.svg" alt="Portfolio deployment health checks"></a>
 </p>
 
@@ -50,7 +50,7 @@ A human-centred workspace for evaluating AI-generated responses and recording ev
 - 34 passing tests across Python 3.11, 3.12 and 3.13, plus Ruff lint checks.
 
 <p>
-  <a href="https://trevorsixey-ai-evaluation.streamlit.app"><img src="https://img.shields.io/badge/Live%20Application-Open-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="Live application"></a>
+  <a href="https://trevorsixey-ai-evaluation.streamlit.app"><img src="https://img.shields.io/badge/App%20URL-Sign--in%20required-64748B?style=flat-square&logo=streamlit&logoColor=white" alt="Live application"></a>
   <a href="https://github.com/trevorsixey-svg/ai-evaluation-qa-toolkit"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
 </p>
 
@@ -67,7 +67,7 @@ An end-to-end analytical workflow combining exploratory analysis, adjusted stati
 - Downloadable filtered cohorts and capacity-ranked review queues.
 
 <p>
-  <a href="https://data-analytics-predictive-modelling-hujhha6c72unu37turjjf5.streamlit.app"><img src="https://img.shields.io/badge/Live%20Dashboard-Open-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="Live dashboard"></a>
+  <a href="https://data-analytics-predictive-modelling-hujhha6c72unu37turjjf5.streamlit.app"><img src="https://img.shields.io/badge/App%20URL-Sign--in%20required-64748B?style=flat-square&logo=streamlit&logoColor=white" alt="Live dashboard"></a>
   <a href="https://github.com/trevorsixey-svg/data-analytics-predictive-modelling"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
 </p>
 
@@ -243,7 +243,7 @@ An integrated decision-support platform combining predictive churn modelling, cr
   <a href="https://github.com/trevorsixey-svg/orion-enterprise-decision-intelligence/actions/workflows/frontend.yml"><img src="https://github.com/trevorsixey-svg/orion-enterprise-decision-intelligence/actions/workflows/frontend.yml/badge.svg" alt="ORION frontend CI"></a>
   <a href="https://github.com/trevorsixey-svg/orion-enterprise-decision-intelligence"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
   <a href="https://github.com/trevorsixey-svg/orion-enterprise-decision-intelligence/actions"><img src="https://github.com/trevorsixey-svg/orion-enterprise-decision-intelligence/actions/workflows/ci.yml/badge.svg" alt="GitHub Actions CI"></a>
-  <a href="https://orion-enterprise-decision-intelligence-uvgg9dazrf2mgpfxfzdyrq.streamlit.app/"><img src="https://img.shields.io/badge/Live%20Application-Streamlit-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="ORION AI Streamlit application"></a>
+  <a href="https://orion-enterprise-decision-intelligence-uvgg9dazrf2mgpfxfzdyrq.streamlit.app/"><img src="https://img.shields.io/badge/App%20URL-Sign--in%20required-64748B?style=flat-square&logo=streamlit&logoColor=white" alt="ORION AI Streamlit application"></a>
   <img src="https://img.shields.io/badge/Next.js%20frontend-Deployment%20pending-64748B?style=flat-square" alt="Next.js frontend deployment pending">
 </p>
 
