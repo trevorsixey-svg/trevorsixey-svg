@@ -253,7 +253,9 @@ An integrated decision-support platform combining predictive churn modelling, cr
 
 All ten Streamlit applications now share a GradeHelperAI-inspired visual system: a clean white navigation rail, navy and education-blue surfaces, warm gold accents, Manrope headings, DM Sans body text, refined KPI cards, polished charts and controls, and responsive layouts. Each application retains its own product name, icon, accent colour and specialist workflow.
 
-The refresh is presentation-layer styling only. Existing analytical calculations, datasets, model pipelines, navigation options, exports and API behaviour have been preserved. No authentication or paid infrastructure was added.
+The refresh is presentation-layer styling only. Existing analytical calculations, datasets, model pipelines, navigation options, exports and API behaviour have been preserved. Native Streamlit controls and sliders also use the matching blue/light theme. No authentication or paid infrastructure was added.
+
+**Live visual QA:** All ten embedded dashboards passed browser checks for the white navigation rail, branded hero panel, product identity card and main heading. [View the verification run and screenshot artifact](https://github.com/trevorsixey-svg/trevorsixey-svg/actions/runs/46836017996).
 
 ## Application deployment status
 
