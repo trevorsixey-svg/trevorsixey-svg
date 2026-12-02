@@ -1,0 +1,65 @@
+name: Portfolio deployment smoke checks
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 7 * * *"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/portfolio-deployment-smoke.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  streamlit-health:
+    name: Check public Streamlit deployments
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check application health endpoints
+        shell: bash
+        run: |
+          set +e
+          failures=0
+          total=0
+          summary="$GITHUB_STEP_SUMMARY"
+
+          printf "# Portfolio deployment health check\n\n" >> "$summary"
+          printf "Checks the Streamlit server health endpoint for each published application. A passing health endpoint confirms HTTP availability, not full analytical correctness.\n\n" >> "$summary"
+          printf "| Project | Health endpoint | Result | HTTP |\n|---|---|---:|---:|\n" >> "$summary"
+
+          while IFS='|' read -r project base_url; do
+            [ -z "$project" ] && continue
+            total=$((total + 1))
+            error_file="$(mktemp)"
+            code="$(curl --location --silent --show-error --fail --output /dev/null --write-out '%{http_code}' --max-time 45 --retry 2 --retry-all-errors --retry-delay 5 "${base_url%/}/_stcore/health" 2>"$error_file")"
+            result=$?
+
+            if [ "$result" -eq 0 ] && [ "$code" = "200" ]; then
+              printf "| %s | `/_stcore/health` | PASS | %s |\n" "$project" "$code" >> "$summary"
+              echo "PASS: $project (HTTP $code)"
+            else
+              failures=$((failures + 1))
+              code="${code:-000}"
+              printf "| %s | `/_stcore/health` | FAIL | %s |\n" "$project" "$code" >> "$summary"
+              echo "::warning title=Deployment health check failed::$project returned HTTP $code. $(cat "$error_file")"
+            fi
+            rm -f "$error_file"
+          done <<'EOF'
+          AI Evaluation QA|https://trevorsixey-ai-evaluation.streamlit.app
+          Advanced Data Analytics|https://data-analytics-predictive-modelling-hujhha6c72unu37turjjf5.streamlit.app
+          Banking Audit|https://banking-audit-fraud-detection-yfjy5mnsfpokxapqcthmdc.streamlit.app
+          Enterprise MLOps|https://enterprise-mlops-model-governance-h7qdjdxnneqz6jkhvtbfsd.streamlit.app
+          Distributed Data Engineering|https://distributed-data-engineering-platform-txm65vhyk9jnyhh3ekvbje.streamlit.app
+          CIVICSHIELD|https://civicshield-nairobi-urban-resilience-egjyu9p2qdovkbzmwnj7nq.streamlit.app
+          Autonomous Research Lab|https://autonomous-multi-agent-ai-research-lab-duf6guwddhqxlem6hvuzvq.streamlit.app
+          ORION AI|https://orion-enterprise-decision-intelligence-uvgg9dazrf2mgpfxfzdyrq.streamlit.app
+          EOF
+
+          printf "\n**Summary:** %s of %s deployment endpoints failed.\n" "$failures" "$total" >> "$summary"
+          if [ "$failures" -gt 0 ]; then
+            exit 1
+          fi
+          echo "All $total Streamlit deployments returned HTTP 200."
