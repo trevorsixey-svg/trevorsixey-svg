@@ -9,6 +9,7 @@ on:
     paths:
       - ".github/workflows/portfolio-deployment-smoke.yml"
       - "README.md"
+      - "DEPLOYMENT.md"
 
 permissions:
   contents: read
@@ -43,31 +44,44 @@ jobs:
           - project: ORION AI
             url: https://orion-enterprise-decision-intelligence-uvgg9dazrf2mgpfxfzdyrq.streamlit.app
     steps:
-      - name: Check Streamlit health endpoint
+      - name: Check public application page
         env:
           APP_URL: ${{ matrix.url }}
           PROJECT: ${{ matrix.project }}
         shell: bash
         run: |
           set +e
+          body_file="$(mktemp)"
           error_file="$(mktemp)"
-          code="$(curl --location --silent --show-error --fail --output /dev/null --write-out '%{http_code}' --max-time 45 --retry 2 --retry-all-errors --retry-delay 5 "${APP_URL%/}/_stcore/health" 2>"$error_file")"
+          code="$(curl --location --max-redirs 10 --silent --show-error --fail --output "$body_file" --write-out '%{http_code}' --max-time 45 --retry 2 --retry-all-errors --retry-delay 5 "${APP_URL%/}/" 2>"$error_file")"
           result=$?
+          bytes=0
+          if [ -f "$body_file" ]; then
+            bytes="$(wc -c < "$body_file" | tr -d ' ')"
+          fi
+
+          health_code="$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' --max-time 15 "${APP_URL%/}/_stcore/health" 2>/dev/null)"
+          health_result=$?
 
           {
-            printf "# %s deployment health\n\n" "$PROJECT"
+            printf "# %s deployment check\n\n" "$PROJECT"
             printf "| Check | Result | HTTP |\n|---|---:|---:|\n"
           } >> "$GITHUB_STEP_SUMMARY"
 
-          if [ "$result" -eq 0 ] && [ "$code" = "200" ]; then
-            printf "| `/_stcore/health` | PASS | %s |\n" "$code" >> "$GITHUB_STEP_SUMMARY"
-            echo "PASS: $PROJECT returned HTTP $code."
-            rm -f "$error_file"
+          if [ "$result" -eq 0 ] && [ "$code" = "200" ] && [ "$bytes" -gt 1000 ]; then
+            printf "| Public application page | PASS | %s |\n" "$code" >> "$GITHUB_STEP_SUMMARY"
+            if [ "$health_result" -eq 0 ] && [ "$health_code" = "200" ]; then
+              printf "| Streamlit health route | PASS | %s |\n" "$health_code" >> "$GITHUB_STEP_SUMMARY"
+            else
+              printf "| Streamlit health route | INFO | %s (not publicly exposed) |\n" "${health_code:-000}" >> "$GITHUB_STEP_SUMMARY"
+            fi
+            echo "PASS: $PROJECT served its public page (HTTP $code, $bytes bytes)."
+            rm -f "$body_file" "$error_file"
             exit 0
           fi
 
           code="${code:-000}"
-          printf "| `/_stcore/health` | FAIL | %s |\n" "$code" >> "$GITHUB_STEP_SUMMARY"
-          echo "::error title=Deployment health check failed::$PROJECT returned HTTP $code. $(cat "$error_file")"
-          rm -f "$error_file"
+          printf "| Public application page | FAIL | %s |\n" "$code" >> "$GITHUB_STEP_SUMMARY"
+          echo "::error title=Deployment check failed::$PROJECT returned HTTP $code with $bytes bytes. $(cat "$error_file")"
+          rm -f "$body_file" "$error_file"
           exit 1
