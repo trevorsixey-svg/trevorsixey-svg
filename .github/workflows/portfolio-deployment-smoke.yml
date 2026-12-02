@@ -140,7 +140,7 @@ jobs:
                       metric_count = app_frame.locator('[data-testid="stMetric"]').count()
                       page_heading_count = app_frame.locator("h1").count()
                       sidebar_is_light = sidebar_bg in {"rgb(255, 255, 255)", "rgba(255, 255, 255, 1)"}
-                      hero_is_branded = hero_bg != "missing" and "gradient" in hero_bg
+                      hero_is_branded = "rgb(18, 59, 112)" in hero_bg
                       if sidebar_is_light and hero_is_branded and brand_count > 0 and page_heading_count > 0:
                           visual_status = "PASS"
                       else:
@@ -173,7 +173,7 @@ jobs:
                   summary.write(
                       f"| {title.replace('|', '/')} | {status} | {http_status} | {visual_status} | {final_url} |\\n"
                   )
-                  results.append((title, status, http_status, final_url))
+                  results.append((title, status, http_status, visual_status, final_url))
                   context.close()
 
               summary.write("\n")
@@ -181,12 +181,16 @@ jobs:
               profile_context.close()
               browser.close()
 
-          public_count = sum(1 for _, status, _, _ in results if status == "PUBLIC")
+          public_count = sum(1 for _, status, _, _, _ in results if status == "PUBLIC")
           failed_count = len(results) - public_count
           print(f"PUBLIC_APPS: {public_count}/{len(results)}")
           print(f"NOT_PUBLIC_OR_UNVERIFIED: {failed_count}/{len(results)}")
+          visual_pass_count = sum(1 for _, _, _, visual, _ in results if visual == "PASS")
+          visual_failed_count = len(results) - visual_pass_count
+          print(f"VISUAL_SHELL_PASSED: {visual_pass_count}/{len(results)}")
+          print(f"VISUAL_SHELL_NEEDS_REVIEW: {visual_failed_count}/{len(results)}")
 
-          if len(results) != 10 or failed_count:
+          if len(results) != 10 or failed_count or visual_failed_count:
               raise SystemExit(1)
           PY
 
