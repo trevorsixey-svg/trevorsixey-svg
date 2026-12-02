@@ -1,70 +1,41 @@
 # Portfolio deployment guide
 
-This guide records the current public deployment state and the remaining steps for the projects that have not yet been published.
+Last verified: 2 December 2026.
 
-## 1. Existing Streamlit applications
+## 1. Public Streamlit applications
 
-The following eight Streamlit URLs are listed as published applications in the portfolio. The GitHub Actions workflow `.github/workflows/portfolio-deployment-smoke.yml` checks their `/_stcore/health` endpoint daily and whenever the deployment register changes.
+All ten Streamlit applications are listed on the public [Streamlit profile](https://share.streamlit.io/user/trevorsixey-svg).
 
-| Project | Public application |
-|---|---|
-| AI Evaluation & QA | https://trevorsixey-ai-evaluation.streamlit.app |
-| Advanced Data Analytics | https://data-analytics-predictive-modelling-hujhha6c72unu37turjjf5.streamlit.app |
-| Banking Audit | https://banking-audit-fraud-detection-yfjy5mnsfpokxapqcthmdc.streamlit.app |
-| Enterprise MLOps | https://enterprise-mlops-model-governance-h7qdjdxnneqz6jkhvtbfsd.streamlit.app |
-| Distributed Data Engineering | https://distributed-data-engineering-platform-txm65vhyk9jnyhh3ekvbje.streamlit.app |
-| CIVICSHIELD | https://civicshield-nairobi-urban-resilience-egjyu9p2qdovkbzmwnj7nq.streamlit.app |
-| Autonomous Research Lab | https://autonomous-multi-agent-ai-research-lab-duf6guwddhqxlem6hvuzvq.streamlit.app |
-| ORION AI | https://orion-enterprise-decision-intelligence-uvgg9dazrf2mgpfxfzdyrq.streamlit.app |
+GitHub Actions used Playwright/Chromium to open the public profile, discover its actual app links, and then test every app in a separate fresh browser context with no Streamlit login cookies. All ten applications returned HTTP 200 without redirecting to Streamlit sign-in.
 
-A passing smoke check means that an anonymous visitor received the application page with HTTP 200 and a non-empty response. A login-required result means the URL redirected to Streamlit authentication. A passing check still does not prove that every interactive workflow, chart, download or data operation works correctly.
+| Project | Public application | Result |
+|---|---|---|
+| AI Evaluation & QA | https://trevorsixey-ai-evaluation.streamlit.app/ | Public |
+| Advanced Data Analytics | https://data-analytics-predictive-modelling-hujhha6c72unu37turjjf5.streamlit.app/ | Public |
+| Banking Audit | https://banking-audit-fraud-detection-yfjy5mnsfpokxapqcthmdc.streamlit.app/ | Public |
+| Enterprise MLOps | https://enterprise-mlops-model-governance-h7qdjdxnneqz6jkhvtbfsd.streamlit.app/ | Public |
+| Distributed Data Engineering | https://distributed-data-engineering-platform-txm65vhyk9jnyhh3ekvbje.streamlit.app/ | Public |
+| CIVICSHIELD | https://civicshield-nairobi-urban-resilience-egjyu9p2qdovkbzmwnj7nq.streamlit.app/ | Public |
+| Autonomous Research Lab | https://autonomous-multi-agent-ai-research-lab-duf6guwddhqxlem6hvuzvq.streamlit.app/ | Public |
+| ORION AI | https://orion-enterprise-decision-intelligence-uvgg9dazrf2mgpfxfzdyrq.streamlit.app/ | Public |
+| SENTINEL AI | https://ai-cybersecurity-threat-intelligence-i6okpmivokind23ewlfcey.streamlit.app/ | Public |
+| FEDERATE AI | https://federated-learning-privacy-platform-dcxr5s2xpj4utqybhvx7tw.streamlit.app/ | Public |
 
-### Make the eight existing apps publicly viewable
+**Verification record:** [Successful GitHub Actions run — 10/10 public apps](https://github.com/trevorsixey-svg/trevorsixey-svg/actions/runs/46831206598).
 
-For each app in the table above:
+The workflow runs daily and supports manual dispatch. It discovers app URLs from the Streamlit profile instead of relying on manually maintained slugs, then uses isolated browser contexts to check anonymous access. HTTP 200 and the absence of a login redirect confirm public page access; they do not replace functional testing of every dashboard, export or data operation.
 
-1. Sign in to [Streamlit Community Cloud](https://share.streamlit.io).
-2. Open the workspace containing the app.
-3. Select the three-dot menu beside the app and choose **Settings**.
-4. Open **Sharing**.
-5. Under **Who can view this app**, choose **This app is public and searchable**.
-6. Save the change.
-7. Re-run the [portfolio deployment smoke checks](https://github.com/trevorsixey-svg/trevorsixey-svg/actions/workflows/portfolio-deployment-smoke.yml).
+## 2. Streamlit deployment maintenance
 
-You can also open the app while signed in, select **Share**, and choose **Make this app public**. Only app developers can change this setting. See the official [Streamlit sharing guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/share-your-app) and [app settings guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app/app-settings).
+The ten apps are already deployed. No additional Streamlit deployment is required for SENTINEL AI or FEDERATE AI.
 
-If an app does not appear in the workspace, verify its app entry point and custom subdomain in Streamlit Community Cloud before changing the portfolio link.
+To change whether an app is public, open its app settings in [Streamlit Community Cloud](https://share.streamlit.io), go to **Sharing**, and select **This app is public and searchable** under **Who can view this app**. The public profile visibility is a separate profile-display setting; the app's sharing permission controls whether visitors can open the app without signing in.
 
-## 2. Streamlit applications ready to publish
-
-These projects already have a root-level `app.py` and `requirements.txt`.
-
-### SENTINEL AI
-
-[Open the Streamlit Community Cloud deployment flow](https://share.streamlit.io/deploy?repository=trevorsixey-svg%2Fai-cybersecurity-threat-intelligence&branch=main&mainModule=app.py)
-
-- Repository: `trevorsixey-svg/ai-cybersecurity-threat-intelligence`
-- Branch: `main`
-- Main file: `app.py`
-- Dependencies: `requirements.txt`
-- Keep `SENTINEL_ALLOW_MUTATIONS=false` for a public demonstration.
-- Use synthetic or explicitly authorised flow data only.
-
-### FEDERATE AI
-
-[Open the Streamlit Community Cloud deployment flow](https://share.streamlit.io/deploy?repository=trevorsixey-svg%2Ffederated-learning-privacy-platform&branch=main&mainModule=app.py)
-
-- Repository: `trevorsixey-svg/federated-learning-privacy-platform`
-- Branch: `main`
-- Main file: `app.py`
-- Dependencies: `requirements.txt`
-- The included experiments use synthetic data and require no paid model provider.
-
-For each app, sign in to Streamlit Community Cloud, authorise access to the GitHub repository, confirm the branch and main file, and select Deploy. The resulting public URL should then be added to the project README and this deployment register.
+Official guidance: [Share your app](https://docs.streamlit.io/deploy/streamlit-community-cloud/share-your-app).
 
 ## 3. Next.js frontends
 
-Three separate Next.js frontends are present in GitHub and their type-check/build workflows pass. They are source-ready, but they are not yet confirmed as public deployments.
+Three separate Next.js frontends are present in GitHub. Their type-check and production-build workflows pass. They are source-ready, but they are not yet confirmed as public production deployments.
 
 | Project | Vercel root directory | Required API environment variable |
 |---|---|---|
@@ -78,7 +49,7 @@ For each frontend:
 2. Import the existing GitHub repository; do not create a duplicate repository.
 3. Set the Root Directory to `frontend` and keep the Next.js framework preset.
 4. Use `npm install` and `npm run build` (Vercel normally detects these automatically).
-5. Add the matching API environment variable with the base URL of the separately deployed HTTPS FastAPI service. Do not append `/docs`, `/health` or another route.
+5. Add the matching environment variable with the base URL of the separately deployed HTTPS FastAPI service. Do not append `/docs`, `/health` or another route.
 6. Deploy a preview first, test it, then promote it to production.
 
 ### FastAPI service entry points
@@ -91,26 +62,26 @@ For each frontend:
 
 The API service must be deployed separately from the Next.js frontend. The frontend cannot use the Streamlit URL as its API base URL.
 
-## 4. Public-demo safety and persistence checks
+## 4. Public-demo safety and persistence
 
 The current APIs are portfolio demonstrations and do not provide authenticated user accounts. Before exposing the FastAPI services publicly:
 
 - Add per-IP request rate limits and sensible request-size limits.
 - Keep customer dataset uploads disabled unless the service is private and access-controlled.
 - Keep SENTINEL mutations disabled on a public demo unless the write workflow is deliberately enabled and protected.
-- Confirm that only synthetic demonstration data is used.
+- Use synthetic or explicitly authorised demonstration data only.
 - Decide whether SQLite data may be temporary. Free hosting filesystems can be ephemeral; ORION, SENTINEL and Research Lab use SQLite for some state. A service restart can therefore erase saved runs, uploaded datasets, cases or notes unless persistent storage is configured.
 - Do not treat self-reported actor names in ORION governance as authenticated identities or production authorisation.
 
-The current portfolio preference is to avoid paid infrastructure and unnecessary login systems. The Next.js frontends should therefore remain marked as deployment-pending until a suitable no-cost hosting configuration, API URL and public-demo safeguards are confirmed.
+The portfolio preference remains to avoid paid infrastructure and unnecessary login systems. The Next.js frontends should be marked as deployment-pending until their API hosting, environment variables and public-demo safeguards are configured.
 
 ## 5. Verification checklist
 
-- [ ] Open each published Streamlit app in a browser and confirm the main dashboard renders.
+- [x] Confirm the Streamlit public profile is accessible.
+- [x] Discover all ten current application URLs from the profile.
+- [x] Open every app in a fresh browser session without login cookies.
+- [x] Confirm all ten apps return HTTP 200 without a Streamlit sign-in redirect.
 - [ ] Exercise at least one core workflow and one download in each app.
-- [ ] Confirm the GitHub deployment health workflow reports HTTP 200.
-- [ ] Deploy SENTINEL AI and FEDERATE AI to Streamlit Community Cloud and record their resulting URLs.
-- [ ] Add public-demo safeguards and decide the persistence policy for each FastAPI service.
-- [ ] Deploy the three Next.js frontends to Vercel with their matching HTTPS API URLs.
+- [ ] Deploy the three Next.js frontends with their matching HTTPS API URLs.
 - [ ] Verify frontend-to-API connectivity, refresh behaviour, exports and mobile layout.
-- [ ] Update the profile README with the final public URLs and deployment status.
+- [ ] Update the profile README with the final public frontend URLs when available.
