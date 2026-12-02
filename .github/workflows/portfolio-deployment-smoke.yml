@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/portfolio-deployment-smoke.yml"
+      - "README.md"
 
 permissions:
   contents: read
