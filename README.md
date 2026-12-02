@@ -50,7 +50,7 @@ A human-centred workspace for evaluating AI-generated responses and recording ev
 - 34 passing tests across Python 3.11, 3.12 and 3.13, plus Ruff lint checks.
 
 <p>
-  <a href="https://trevorsixey-ai-evaluation.streamlit.app"><img src="https://img.shields.io/badge/App%20URL-Sign--in%20required-64748B?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit app URL; sign-in required"></a>
+  <a href="https://trevorsixey-ai-evaluation.streamlit.app"><img src="https://img.shields.io/badge/Live%20App-Verified%20Public-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit app URL; sign-in required"></a>
   <a href="https://github.com/trevorsixey-svg/ai-evaluation-qa-toolkit"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
 </p>
 
@@ -67,7 +67,7 @@ An end-to-end analytical workflow combining exploratory analysis, adjusted stati
 - Downloadable filtered cohorts and capacity-ranked review queues.
 
 <p>
-  <a href="https://data-analytics-predictive-modelling-hujhha6c72unu37turjjf5.streamlit.app"><img src="https://img.shields.io/badge/App%20URL-Sign--in%20required-64748B?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit app URL; sign-in required"></a>
+  <a href="https://data-analytics-predictive-modelling-hujhha6c72unu37turjjf5.streamlit.app"><img src="https://img.shields.io/badge/Live%20App-Verified%20Public-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit app URL; sign-in required"></a>
   <a href="https://github.com/trevorsixey-svg/data-analytics-predictive-modelling"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
 </p>
 
@@ -85,7 +85,7 @@ A rare-event analytics workbench for transaction-risk prioritisation, combining 
 - Structured JSON review packets and filtered CSV exports for human investigation.
 
 <p>
-  <a href="https://banking-audit-fraud-detection-yfjy5mnsfpokxapqcthmdc.streamlit.app"><img src="https://img.shields.io/badge/App%20URL-Sign--in%20required-64748B?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit app URL; sign-in required"></a>
+  <a href="https://banking-audit-fraud-detection-yfjy5mnsfpokxapqcthmdc.streamlit.app"><img src="https://img.shields.io/badge/Live%20App-Verified%20Public-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit app URL; sign-in required"></a>
   <a href="https://github.com/trevorsixey-svg/banking-audit-fraud-detection"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
 </p>
 
@@ -105,7 +105,7 @@ A reproducible model-lifecycle reference implementation covering training, valid
 - Docker Compose reference stack and GitHub Actions CI.
 
 <p>
-  <a href="https://enterprise-mlops-model-governance-h7qdjdxnneqz6jkhvtbfsd.streamlit.app"><img src="https://img.shields.io/badge/App%20URL-Sign--in%20required-64748B?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit app URL; sign-in required"></a>
+  <a href="https://enterprise-mlops-model-governance-h7qdjdxnneqz6jkhvtbfsd.streamlit.app"><img src="https://img.shields.io/badge/Live%20App-Verified%20Public-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit app URL; sign-in required"></a>
   <a href="https://github.com/trevorsixey-svg/enterprise-mlops-model-governance"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
 </p>
 
@@ -125,7 +125,7 @@ A reproducible event-ingestion and lakehouse project demonstrating Kafka integra
 
 <p>
   <a href="https://github.com/trevorsixey-svg/distributed-data-engineering-platform"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
-  <a href="https://distributed-data-engineering-platform-txm65vhyk9jnyhh3ekvbje.streamlit.app/"><img src="https://img.shields.io/badge/App%20URL-Sign--in%20required-64748B?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit app URL; sign-in required"></a>
+  <a href="https://distributed-data-engineering-platform-txm65vhyk9jnyhh3ekvbje.streamlit.app/"><img src="https://img.shields.io/badge/Live%20App-Verified%20Public-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit app URL; sign-in required"></a>
 </p>
 
 ### 06 · CIVICSHIELD — Nairobi Urban Resilience Digital Twin
@@ -143,7 +143,7 @@ An interactive, research-oriented digital twin that simulates synthetic Nairobi-
 - Streamlit command centre, automated tests and GitHub Actions CI.
 
 <p>
-  <a href="https://civicshield-nairobi-urban-resilience-egjyu9p2qdovkbzmwnj7nq.streamlit.app/"><img src="https://img.shields.io/badge/App%20URL-Sign--in%20required-64748B?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit app URL; sign-in required"></a>
+  <a href="https://civicshield-nairobi-urban-resilience-egjyu9p2qdovkbzmwnj7nq.streamlit.app/"><img src="https://img.shields.io/badge/Live%20App-Verified%20Public-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit app URL; sign-in required"></a>
   <a href="https://github.com/trevorsixey-svg/civicshield-nairobi-urban-resilience"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
 </p>
 
@@ -163,8 +163,8 @@ A reproducible federated-learning research platform for collaborative model trai
 - Premium Streamlit research workbench, reproducible experiments and automated tests.
 
 <p>
+  <a href="https://federated-learning-privacy-platform-dcxr5s2xpj4utqybhvx7tw.streamlit.app/"><img src="https://img.shields.io/badge/Live%20App-Verified%20Public-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="FEDERATE AI live application"></a>
   <a href="https://github.com/trevorsixey-svg/federated-learning-privacy-platform"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
-  <a href="https://share.streamlit.io/deploy?repository=trevorsixey-svg%2Ffederated-learning-privacy-platform&branch=main&mainModule=app.py"><img src="https://img.shields.io/badge/Deploy%20demo-Streamlit%20Cloud-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" alt="Deploy FEDERATE AI demo"></a>
 </p>
 
 ---
@@ -187,8 +187,8 @@ An explainable defensive security analytics workbench combining supervised intru
 <p>
   <a href="https://github.com/trevorsixey-svg/ai-cybersecurity-threat-intelligence/tree/main/frontend"><img src="https://img.shields.io/badge/SaaS%20Frontend-Next.js-111827?style=flat-square&logo=nextdotjs" alt="SENTINEL SaaS frontend"></a>
   <a href="https://github.com/trevorsixey-svg/ai-cybersecurity-threat-intelligence/actions/workflows/frontend.yml"><img src="https://github.com/trevorsixey-svg/ai-cybersecurity-threat-intelligence/actions/workflows/frontend.yml/badge.svg" alt="SENTINEL frontend CI"></a>
+  <a href="https://ai-cybersecurity-threat-intelligence-i6okpmivokind23ewlfcey.streamlit.app/"><img src="https://img.shields.io/badge/Live%20App-Verified%20Public-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="SENTINEL AI live application"></a>
   <a href="https://github.com/trevorsixey-svg/ai-cybersecurity-threat-intelligence"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
-  <a href="https://share.streamlit.io/deploy?repository=trevorsixey-svg%2Fai-cybersecurity-threat-intelligence&branch=main&mainModule=app.py"><img src="https://img.shields.io/badge/Deploy%20demo-Streamlit%20Cloud-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" alt="Deploy SENTINEL AI demo"></a>
   <img src="https://img.shields.io/badge/Next.js%20frontend-Deployment%20pending-64748B?style=flat-square" alt="Next.js frontend deployment pending">
 </p>
 
@@ -214,7 +214,7 @@ A coordinated research workbench for scholarly discovery, document analysis, evi
 <p>
   <a href="https://github.com/trevorsixey-svg/autonomous-multi-agent-ai-research-lab/tree/main/frontend"><img src="https://img.shields.io/badge/SaaS%20Frontend-Next.js-111827?style=flat-square&logo=nextdotjs" alt="Research Lab SaaS frontend"></a>
   <a href="https://github.com/trevorsixey-svg/autonomous-multi-agent-ai-research-lab/actions/workflows/frontend.yml"><img src="https://github.com/trevorsixey-svg/autonomous-multi-agent-ai-research-lab/actions/workflows/frontend.yml/badge.svg" alt="Research frontend CI"></a>
-  <a href="https://autonomous-multi-agent-ai-research-lab-duf6guwddhqxlem6hvuzvq.streamlit.app/"><img src="https://img.shields.io/badge/App%20URL-Sign--in%20required-64748B?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit app URL; sign-in required"></a>
+  <a href="https://autonomous-multi-agent-ai-research-lab-duf6guwddhqxlem6hvuzvq.streamlit.app/"><img src="https://img.shields.io/badge/Live%20App-Verified%20Public-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit app URL; sign-in required"></a>
   <a href="https://github.com/trevorsixey-svg/autonomous-multi-agent-ai-research-lab"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
   <img src="https://img.shields.io/badge/Next.js%20frontend-Deployment%20pending-64748B?style=flat-square" alt="Next.js frontend deployment pending">
 </p>
@@ -243,7 +243,7 @@ An integrated decision-support platform combining predictive churn modelling, cr
   <a href="https://github.com/trevorsixey-svg/orion-enterprise-decision-intelligence/actions/workflows/frontend.yml"><img src="https://github.com/trevorsixey-svg/orion-enterprise-decision-intelligence/actions/workflows/frontend.yml/badge.svg" alt="ORION frontend CI"></a>
   <a href="https://github.com/trevorsixey-svg/orion-enterprise-decision-intelligence"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
   <a href="https://github.com/trevorsixey-svg/orion-enterprise-decision-intelligence/actions"><img src="https://github.com/trevorsixey-svg/orion-enterprise-decision-intelligence/actions/workflows/ci.yml/badge.svg" alt="GitHub Actions CI"></a>
-  <a href="https://orion-enterprise-decision-intelligence-uvgg9dazrf2mgpfxfzdyrq.streamlit.app/"><img src="https://img.shields.io/badge/App%20URL-Sign--in%20required-64748B?style=flat-square&logo=streamlit&logoColor=white" alt="ORION AI Streamlit application"></a>
+  <a href="https://orion-enterprise-decision-intelligence-uvgg9dazrf2mgpfxfzdyrq.streamlit.app/"><img src="https://img.shields.io/badge/Live%20App-Verified%20Public-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="ORION AI Streamlit application"></a>
   <img src="https://img.shields.io/badge/Next.js%20frontend-Deployment%20pending-64748B?style=flat-square" alt="Next.js frontend deployment pending">
 </p>
 
@@ -251,24 +251,26 @@ An integrated decision-support platform combining predictive churn modelling, cr
 
 ## Application deployment status
 
-The portfolio includes eight published Streamlit applications. The deployment smoke-check workflow tests each application's `/_stcore/health` endpoint daily and whenever this deployment register changes. A passing health check confirms server availability; it does not replace functional testing of every dashboard workflow.
+All ten Streamlit applications are listed on the public [Streamlit profile](https://share.streamlit.io/user/trevorsixey-svg). On 2 December 2026, GitHub Actions used a headless browser with a fresh, unauthenticated browser context for each app. All ten profile-listed app links returned HTTP 200 without redirecting to Streamlit sign-in.
 
-| Project | Recorded Streamlit URL (sign-in currently required) |
+| Project | Public Streamlit application |
 |---|---|
-| AI Evaluation & QA | [Open Streamlit app](https://trevorsixey-ai-evaluation.streamlit.app) |
-| Advanced Data Analytics | [Open Streamlit app](https://data-analytics-predictive-modelling-hujhha6c72unu37turjjf5.streamlit.app) |
-| Banking Audit | [Open Streamlit app](https://banking-audit-fraud-detection-yfjy5mnsfpokxapqcthmdc.streamlit.app) |
-| Enterprise MLOps | [Open Streamlit app](https://enterprise-mlops-model-governance-h7qdjdxnneqz6jkhvtbfsd.streamlit.app) |
-| Distributed Data Engineering | [Open Streamlit app](https://distributed-data-engineering-platform-txm65vhyk9jnyhh3ekvbje.streamlit.app) |
-| CIVICSHIELD | [Open Streamlit app](https://civicshield-nairobi-urban-resilience-egjyu9p2qdovkbzmwnj7nq.streamlit.app) |
-| Autonomous Research Lab | [Open Streamlit app](https://autonomous-multi-agent-ai-research-lab-duf6guwddhqxlem6hvuzvq.streamlit.app) |
-| ORION AI | [Open Streamlit app](https://orion-enterprise-decision-intelligence-uvgg9dazrf2mgpfxfzdyrq.streamlit.app) |
-| SENTINEL AI | [Deploy demo to Streamlit Cloud](https://share.streamlit.io/deploy?repository=trevorsixey-svg%2Fai-cybersecurity-threat-intelligence&branch=main&mainModule=app.py) |
-| FEDERATE AI | [Deploy demo to Streamlit Cloud](https://share.streamlit.io/deploy?repository=trevorsixey-svg%2Ffederated-learning-privacy-platform&branch=main&mainModule=app.py) |
+| AI Evaluation & QA | [Open live app](https://trevorsixey-ai-evaluation.streamlit.app/) |
+| Advanced Data Analytics | [Open live app](https://data-analytics-predictive-modelling-hujhha6c72unu37turjjf5.streamlit.app/) |
+| Banking Audit | [Open live app](https://banking-audit-fraud-detection-yfjy5mnsfpokxapqcthmdc.streamlit.app/) |
+| Enterprise MLOps | [Open live app](https://enterprise-mlops-model-governance-h7qdjdxnneqz6jkhvtbfsd.streamlit.app/) |
+| Distributed Data Engineering | [Open live app](https://distributed-data-engineering-platform-txm65vhyk9jnyhh3ekvbje.streamlit.app/) |
+| CIVICSHIELD | [Open live app](https://civicshield-nairobi-urban-resilience-egjyu9p2qdovkbzmwnj7nq.streamlit.app/) |
+| Autonomous Research Lab | [Open live app](https://autonomous-multi-agent-ai-research-lab-duf6guwddhqxlem6hvuzvq.streamlit.app/) |
+| ORION AI | [Open live app](https://orion-enterprise-decision-intelligence-uvgg9dazrf2mgpfxfzdyrq.streamlit.app/) |
+| SENTINEL AI | [Open live app](https://ai-cybersecurity-threat-intelligence-i6okpmivokind23ewlfcey.streamlit.app/) |
+| FEDERATE AI | [Open live app](https://federated-learning-privacy-platform-dcxr5s2xpj4utqybhvx7tw.streamlit.app/) |
+
+The [deployment verification workflow](https://github.com/trevorsixey-svg/trevorsixey-svg/actions/workflows/portfolio-deployment-smoke.yml) runs daily and can also be triggered manually. It discovers app URLs from the public profile and tests each one in a separate clean browser session. A successful HTTP 200 check verifies anonymous page access, not every analytical workflow, download or data operation.
 
 The separate Next.js frontends for ORION AI, SENTINEL AI and Autonomous Research Lab have passing build/type-check workflows. Their public deployment remains pending until the frontend projects are imported into a hosting account and their `ORION_API_URL`, `SENTINEL_API_URL` and `RESEARCH_API_URL` environment variables point to their separately hosted HTTPS APIs. The API deployment should be reviewed for public-demo rate limits and persistence before launch.
 
-See [DEPLOYMENT.md](DEPLOYMENT.md) for the live application register, one-click Streamlit deployment links, Next.js/API deployment settings and the remaining verification checklist.
+See [DEPLOYMENT.md](DEPLOYMENT.md) for the verified live application register, automated browser checks and Next.js/API deployment settings.
 
 ## Technical toolkit
 
