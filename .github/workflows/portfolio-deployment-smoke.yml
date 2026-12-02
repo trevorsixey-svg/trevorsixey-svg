@@ -118,6 +118,8 @@ jobs:
           for item in sorted(found):
               print("PROFILE BUNDLE REFERENCE:", item[:260])
           print("Profile bundle bytes:", len(js))
+          print("PROFILE BUNDLE SOURCE:")
+          print(js)
           PY
           rm -f "$headers" "$body" "$bundle"
   streamlit-health:
