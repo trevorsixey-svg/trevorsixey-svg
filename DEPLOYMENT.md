@@ -13,13 +13,15 @@ All ten Streamlit applications now use the shared portfolio design system in the
 - Manrope headings and DM Sans body typography.
 - Refined KPI cards, chart surfaces, tabs, buttons and form controls.
 - Responsive spacing and focus/hover states.
+- Higher-contrast sidebar captions, helper text and navigation labels.
+- White labels on blue primary actions, dark labels on pale secondary actions, and readable input, tab, alert, table and code text.
 - Native Streamlit theme tokens aligned to the same blue, light-canvas and white-surface palette.
 
 Each project retains its own identity, accent colour and specialist dashboard. The changes are presentation-only; analytical logic, model behaviour, datasets, exports and application workflows are unchanged.
 
 **Live visual QA:** On 2 December 2026, a headless Chromium test opened all ten apps, inspected the embedded Streamlit application frame (not the outer wrapper), and verified the white sidebar, branded hero, product identity card and main heading. All ten passed. KPI cards were also detected where the app exposes them.
 
-[Open the visual QA run and download its screenshot artifact](https://github.com/trevorsixey-svg/trevorsixey-svg/actions/runs/46836017996).
+[Open the original visual QA run and screenshots](https://github.com/trevorsixey-svg/trevorsixey-svg/actions/runs/46836017996). [Open the contrast-repair verification and updated screenshots](https://github.com/trevorsixey-svg/trevorsixey-svg/actions/runs/46840024770).
 
 
 All ten Streamlit applications are listed on the public [Streamlit profile](https://share.streamlit.io/user/trevorsixey-svg).
@@ -101,6 +103,8 @@ The portfolio preference remains to avoid paid infrastructure and unnecessary lo
 - [x] Confirm all ten apps return HTTP 200 without a Streamlit sign-in redirect.
 - [x] Apply the GradeHelperAI-inspired UI system to all ten Streamlit applications.
 - [x] Align native Streamlit widget colours and controls with the shared design system.
+- [x] Repair sidebar caption, helper-text and primary-button contrast across all ten applications.
+- [x] Verify sidebar caption colour/opacity, navigation labels and primary-button text in clean browser sessions.
 - [x] Verify the embedded app frame, navigation rail, hero panel and product branding in all ten live dashboards.
 - [ ] Exercise at least one core workflow and one download in each app.
 - [ ] Deploy the three Next.js frontends with their matching HTTPS API URLs.
