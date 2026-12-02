@@ -268,6 +268,8 @@ The portfolio includes eight published Streamlit applications. The deployment sm
 
 The separate Next.js frontends for ORION AI, SENTINEL AI and Autonomous Research Lab have passing build/type-check workflows. Their public deployment remains pending until the frontend projects are imported into a hosting account and their `ORION_API_URL`, `SENTINEL_API_URL` and `RESEARCH_API_URL` environment variables point to their separately hosted HTTPS APIs. The API deployment should be reviewed for public-demo rate limits and persistence before launch.
 
+See [DEPLOYMENT.md](DEPLOYMENT.md) for the live application register, one-click Streamlit deployment links, Next.js/API deployment settings and the remaining verification checklist.
+
 ## Technical toolkit
 
 <p>
