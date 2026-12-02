@@ -1,4 +1,4 @@
-name: Portfolio deployment smoke checks
+name: Portfolio public-access verification
 
 on:
   workflow_dispatch:
@@ -19,238 +19,109 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-
-  streamlit-profile:
-    name: Inspect Streamlit public profile
+  verify-public-apps:
+    name: Verify Streamlit profile and anonymous app access
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
-      - name: Fetch public profile and discover app URLs
-        shell: bash
+      - name: Install headless browser
         run: |
-          set -euo pipefail
-          headers="$(mktemp)"
-          body="$(mktemp)"
-          code="$(curl --location --max-redirs 5 --user-agent 'Mozilla/5.0 (compatible; PortfolioHealthCheck/1.0)' --silent --show-error --dump-header "$headers" --output "$body" --write-out '%{http_code}' --max-time 30 'https://share.streamlit.io/user/trevorsixey-svg')"
-          bytes="$(wc -c < "$body" | tr -d ' ')"
-          {
-            printf "# Streamlit profile inventory\n\n"
-            printf -- "- Profile URL: https://share.streamlit.io/user/trevorsixey-svg\n"
-            printf -- "- HTTP status: %s\n" "$code"
-            printf -- "- Response bytes: %s\n\n" "$bytes"
-            printf "## Streamlit app links discovered in the public profile response\n\n"
-          } >> "$GITHUB_STEP_SUMMARY"
-          python - "$body" <<'PY'
-          import re
-          import sys
-          from html.parser import HTMLParser
-          from pathlib import Path
-
-          html = Path(sys.argv[1]).read_text(errors="replace")
-
-          class ProfileParser(HTMLParser):
-              def __init__(self):
-                  super().__init__()
-                  self.scripts = []
-                  self.links = []
-                  self.title = False
-                  self.title_text = []
-
-              def handle_starttag(self, tag, attrs):
-                  attrs = dict(attrs)
-                  if tag == "script" and attrs.get("src"):
-                      self.scripts.append(attrs["src"])
-                  if tag == "a" and attrs.get("href"):
-                      self.links.append(attrs["href"])
-                  if tag == "title":
-                      self.title = True
-
-              def handle_endtag(self, tag):
-                  if tag == "title":
-                      self.title = False
-
-              def handle_data(self, data):
-                  if self.title:
-                      self.title_text.append(data)
-
-          parser = ProfileParser()
-          parser.feed(html)
-          print("PROFILE HTML SOURCE:")
-          print(html[:12000])
-          urls = sorted(set(re.findall(r'https?://[A-Za-z0-9.-]+\.streamlit\.app/?', html)))
-          print("Profile title:", " ".join(parser.title_text).strip())
-          print("Script bundles:")
-          for src in parser.scripts:
-              print(src)
-          print("Server-rendered links:")
-          for link in parser.links:
-              print(link)
-          if urls:
-              for url in urls:
-                  print(f"- {url}")
-                  with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a") as summary:
-                      summary.write(f"- {url}\n")
-          else:
-              print("No app URLs were embedded in the server-rendered HTML; the app inventory is likely loaded client-side.")
-              with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a") as summary:
-                  summary.write("Profile app inventory is client-rendered; see job logs for script bundle references.\n")
-          PY
-          if [ "$code" != "200" ] || [ "$bytes" -lt 500 ]; then
-            echo "::error title=Streamlit profile unavailable::The public profile returned HTTP $code with $bytes bytes."
-            exit 1
-          fi
-          echo "Public profile responded with HTTP $code ($bytes bytes)."
-          bundle="$(mktemp)"
-          curl --location --silent --show-error --fail --max-time 30 "https://share.streamlit.io/-/build/assets/ProfilePagePreview-VBYqXefU.js" --output "$bundle"
-          python - "$bundle" <<'PY'
-          import re
-          import sys
-          from pathlib import Path
-          js = Path(sys.argv[1]).read_text(errors="replace")
-          patterns = [
-              r'["\']([^"\']{0,100}(?:/api/|/v1/|/graphql)[^"\']{0,160})["\']',
-              r'["\']([^"\']{0,100}(?:profile|appList|userApps|applications)[^"\']{0,160})["\']',
-              r'https?://[A-Za-z0-9.-]+\.streamlit\.app/?',
-          ]
-          found = set()
-          for pattern in patterns:
-              found.update(re.findall(pattern, js, flags=re.I))
-          for item in sorted(found):
-              print("PROFILE BUNDLE REFERENCE:", item[:260])
-          print("Profile bundle bytes:", len(js))
-          print("PROFILE BUNDLE SOURCE:")
-          print(js)
-          PY
-          for asset in routes-CSGpNduz.js page-CSar2LvL.js index-CDJ3nEJ8.js profile-CTLbLt-_.js ProfilePage-yXoq2DBP.js updateUserAppVisibilityInProfilePage-BTT9kC39.js; do
-            curl --location --silent --show-error --fail --max-time 30 "https://share.streamlit.io/-/build/assets/$asset" --output "/tmp/$asset"
-          done
-          python - <<'PY'
-          import re
-          from pathlib import Path
-          for name in ["routes-CSGpNduz.js", "page-CSar2LvL.js", "index-CDJ3nEJ8.js", "profile-CTLbLt-_.js", "ProfilePage-yXoq2DBP.js", "updateUserAppVisibilityInProfilePage-BTT9kC39.js"]:
-              js = Path("/tmp", name).read_text(errors="replace")
-              print("\\nASSET:", name, "bytes:", len(js))
-              strings = re.findall(r'["\x60]([^"\x60]{1,240})["\x60]', js)
-              selected = sorted(set(value for value in strings if re.search(r"profile|userName|appUrl|appList|apps|/api/|graphql", value, re.I)))
-              for value in selected[:160]:
-                  print("REFERENCE:", value)
-              if name == "ProfilePage-yXoq2DBP.js":
-                  for needle in ["userName", "appUrl", "appList", "apps", "profile", "/api", "fetch("]:
-                      positions = [match.start() for match in re.finditer(re.escape(needle), js, flags=re.I)]
-                      for position in positions[:12]:
-                          print("CODE CONTEXT:", js[max(0, position-220):position+420])
-          PY
-          rm -f "$headers" "$body" "$bundle" /tmp/routes-CSGpNduz.js /tmp/page-CSar2LvL.js /tmp/index-CDJ3nEJ8.js /tmp/profile-CTLbLt-_.js /tmp/ProfilePage-yXoq2DBP.js /tmp/updateUserAppVisibilityInProfilePage-BTT9kC39.js
           python -m pip install --quiet playwright
           python -m playwright install chromium
+
+      - name: Verify profile-listed applications in clean browser sessions
+        shell: bash
+        run: |
           python - <<'PY'
+          import os
+          import re
           from playwright.sync_api import sync_playwright
 
           profile_url = "https://share.streamlit.io/user/trevorsixey-svg"
+          results = []
+
           with sync_playwright() as playwright:
               browser = playwright.chromium.launch(
                   headless=True,
                   args=["--no-sandbox", "--disable-dev-shm-usage"],
               )
-              page = browser.new_page(
+              profile_context = browser.new_context(
                   user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
               )
-              response = page.goto(profile_url, wait_until="domcontentloaded", timeout=60000)
-              page.wait_for_timeout(8000)
-              raw_links = page.locator('a[href*=".streamlit.app"]').evaluate_all(
+              profile_page = profile_context.new_page()
+              profile_response = profile_page.goto(
+                  profile_url, wait_until="domcontentloaded", timeout=60000
+              )
+              profile_page.wait_for_timeout(6000)
+
+              raw_links = profile_page.locator('a[href*=".streamlit.app"]').evaluate_all(
                   "(nodes) => nodes.map(node => ({title: (node.innerText || node.getAttribute('aria-label') || '').trim(), url: node.href}))"
               )
-              links_by_url = {}
+              apps_by_url = {}
               for item in raw_links:
-                  existing = links_by_url.get(item["url"])
+                  existing = apps_by_url.get(item["url"])
                   if existing is None or (not existing["title"] and item["title"]):
-                      links_by_url[item["url"]] = item
-              links = list(links_by_url.values())
-              print("BROWSER PROFILE HTTP:", response.status if response else "no response")
-              print("BROWSER PROFILE TITLE:", page.title())
-              print("BROWSER APP LINKS:", len(links))
-              for item in links:
-                  print("STREAMLIT PROFILE APP:", item["title"], "|", item["url"])
-              if not links:
-                  print("PROFILE VISIBLE TEXT:", (page.locator("body").inner_text() or "")[:3000])
-              with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a") as summary:
-                  summary.write("\\n## Browser-rendered Streamlit profile apps\\n\\n")
-                  if links:
-                      for item in links:
-                          summary.write(f"- {item['title'] or 'Streamlit app'}: {item['url']}\\n")
-                  else:
-                      summary.write("No app links were rendered on the public profile.\\n")
+                      apps_by_url[item["url"]] = item
+              apps = list(apps_by_url.values())
+
+              print("PROFILE_HTTP:", profile_response.status if profile_response else "no response")
+              print("PROFILE_APPS_FOUND:", len(apps))
+
+              summary = open(os.environ["GITHUB_STEP_SUMMARY"], "a")
+              summary.write("# Portfolio public-access verification\n\n")
+              summary.write(f"- Streamlit profile: {profile_url}\n")
+              summary.write(f"- Profile HTTP status: {profile_response.status if profile_response else 'no response'}\n")
+              summary.write(f"- Applications discovered: {len(apps)}\n\n")
+              summary.write("| Application | Anonymous access | HTTP | Final URL |\n")
+              summary.write("|---|---:|---:|---|\n")
+
+              if not profile_response or profile_response.status != 200:
+                  raise SystemExit("The Streamlit public profile could not be loaded anonymously.")
+              if len(apps) != 10:
+                  print("Expected 10 profile-listed apps, found:", len(apps))
+
+              for item in apps:
+                  title = item["title"] or item["url"].split("//", 1)[-1].split(".", 1)[0]
+                  context = browser.new_context(
+                      user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
+                  )
+                  page = context.new_page()
+                  status = "ERROR"
+                  http_status = "—"
+                  final_url = item["url"]
+                  try:
+                      response = page.goto(
+                          item["url"], wait_until="domcontentloaded", timeout=60000
+                      )
+                      page.wait_for_timeout(3500)
+                      final_url = page.url
+                      http_status = response.status if response else "—"
+                      if re.search(r"/-/login|/-/auth/app", final_url, re.I):
+                          status = "SIGN-IN REQUIRED"
+                      elif response and response.status == 200:
+                          status = "PUBLIC"
+                      else:
+                          status = "HTTP ERROR"
+                  except Exception as error:
+                      status = "CHECK ERROR"
+                      print("BROWSER_ERROR:", title, str(error)[:500])
+                  print("APP_RESULT:", title, "|", status, "|", http_status, "|", final_url)
+                  summary.write(
+                      f"| {title.replace('|', '/')} | {status} | {http_status} | {final_url} |\n"
+                  )
+                  results.append((title, status, http_status, final_url))
+                  context.close()
+
+              summary.write("\n")
+              summary.close()
+              profile_context.close()
               browser.close()
+
+          public_count = sum(1 for _, status, _, _ in results if status == "PUBLIC")
+          failed_count = len(results) - public_count
+          print(f"PUBLIC_APPS: {public_count}/{len(results)}")
+          print(f"NOT_PUBLIC_OR_UNVERIFIED: {failed_count}/{len(results)}")
+
+          if len(results) != 10 or failed_count:
+              raise SystemExit(1)
           PY
-  streamlit-health:
-    name: ${{ matrix.project }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - project: AI Evaluation QA
-            url: https://trevorsixey-ai-evaluation.streamlit.app
-          - project: Advanced Data Analytics
-            url: https://data-analytics-predictive-modelling-hujhha6c72unu37turjjf5.streamlit.app
-          - project: Banking Audit
-            url: https://banking-audit-fraud-detection-yfjy5mnsfpokxapqcthmdc.streamlit.app
-          - project: Enterprise MLOps
-            url: https://enterprise-mlops-model-governance-h7qdjdxnneqz6jkhvtbfsd.streamlit.app
-          - project: Distributed Data Engineering
-            url: https://distributed-data-engineering-platform-txm65vhyk9jnyhh3ekvbje.streamlit.app
-          - project: CIVICSHIELD
-            url: https://civicshield-nairobi-urban-resilience-egjyu9p2qdovkbzmwnj7nq.streamlit.app
-          - project: Autonomous Research Lab
-            url: https://autonomous-multi-agent-ai-research-lab-duf6guwddhqxlem6hvuzvq.streamlit.app
-          - project: ORION AI
-            url: https://orion-enterprise-decision-intelligence-uvgg9dazrf2mgpfxfzdyrq.streamlit.app
-          - project: SENTINEL AI
-            url: https://ai-cybersecurity-threat-intelligence-i6okpmivokind23ewlfcey.streamlit.app
-          - project: FEDERATE AI
-            url: https://federated-learning-privacy-platform-dcxr5s2xpj4utqybhvx7tw.streamlit.app
-    steps:
-      - name: Check anonymous application access
-        env:
-          APP_URL: ${{ matrix.url }}
-          PROJECT: ${{ matrix.project }}
-        shell: bash
-        run: |
-          set +e
-          headers="$(mktemp)"
-          body="$(mktemp)"
-          error_file="$(mktemp)"
-          code="$(curl --location --max-redirs 5 --user-agent 'Mozilla/5.0 (compatible; PortfolioHealthCheck/1.0)' --silent --show-error --dump-header "$headers" --output "$body" --write-out '%{http_code}' --max-time 30 "${APP_URL%/}/" 2>"$error_file")"
-          result=$?
-          bytes="$(wc -c < "$body" | tr -d ' ')"
-          redirects="$(grep -i '^location:' "$headers" | tr -d '\r' | sed 's/^[^:]*:[[:space:]]*//' | paste -sd ' ' -)"
-          login_gate=0
-          if grep -Eqi '/-/auth/app|/-/login' "$headers"; then
-            login_gate=1
-          fi
-
-          {
-            printf "# %s deployment check\n\n" "$PROJECT"
-            printf "| Check | Result | Detail |\n|---|---:|---|\n"
-          } >> "$GITHUB_STEP_SUMMARY"
-
-          if [ "$login_gate" -eq 1 ]; then
-            printf "| Anonymous page access | LOGIN REQUIRED | Redirects to Streamlit sign-in |\n" >> "$GITHUB_STEP_SUMMARY"
-            echo "::warning title=Streamlit sign-in required::$PROJECT redirects anonymous visitors to the Streamlit login flow. Check the app's Sharing setting."
-            echo "LOGIN REQUIRED: $PROJECT redirects to Streamlit sign-in. Redirect chain: $redirects"
-            rm -f "$headers" "$body" "$error_file"
-            exit 1
-          fi
-
-          if [ "$result" -eq 0 ] && [ "$code" = "200" ] && [ "$bytes" -gt 1000 ]; then
-            printf "| Anonymous page access | PASS | HTTP %s, %s bytes |\n" "$code" "$bytes" >> "$GITHUB_STEP_SUMMARY"
-            echo "PASS: $PROJECT served an anonymous page (HTTP $code, $bytes bytes)."
-            rm -f "$headers" "$body" "$error_file"
-            exit 0
-          fi
-
-          printf "| Anonymous page access | FAIL | HTTP %s, %s bytes |\n" "$code" "$bytes" >> "$GITHUB_STEP_SUMMARY"
-          echo "::error title=Deployment check failed::$PROJECT returned HTTP $code with $bytes bytes. Redirects: $redirects. $(cat "$error_file")"
-          rm -f "$headers" "$body" "$error_file"
-          exit 1
