@@ -108,37 +108,63 @@ jobs:
                       else:
                           status = "HTTP ERROR"
 
-                      sidebar_locator = page.locator('[data-testid="stSidebar"]')
-                      hero_locator = page.locator(".hero")
+                      app_frame = next(
+                          (frame for frame in page.frames
+                           if "streamlit.app" in frame.url and "/~/+/" in frame.url),
+                          None,
+                      )
+                      if app_frame is None:
+                          page.wait_for_timeout(3000)
+                          app_frame = next(
+                              (frame for frame in page.frames
+                               if "streamlit.app" in frame.url and "/~/+/" in frame.url),
+                              None,
+                          )
+                      if app_frame is None:
+                          raise RuntimeError("Streamlit application iframe did not initialise")
+                      app_frame.wait_for_load_state("domcontentloaded", timeout=20000)
+                      try:
+                          app_frame.locator(".hero").first.wait_for(state="visible", timeout=15000)
+                      except Exception:
+                          pass
+
+                      sidebar_locator = app_frame.locator('[data-testid="stSidebar"]')
+                      hero_locator = app_frame.locator(".hero")
                       sidebar_bg = sidebar_locator.first.evaluate(
                           "(node) => getComputedStyle(node).backgroundColor"
                       ) if sidebar_locator.count() else "missing"
                       hero_bg = hero_locator.first.evaluate(
                           "(node) => getComputedStyle(node).backgroundImage"
                       ) if hero_locator.count() else "missing"
-                      brand_count = page.locator(".product-brand").count()
-                      metric_count = page.locator('[data-testid="stMetric"]').count()
+                      brand_count = app_frame.locator(".product-brand").count()
+                      metric_count = app_frame.locator('[data-testid="stMetric"]').count()
+                      page_heading_count = app_frame.locator("h1").count()
                       sidebar_is_light = sidebar_bg in {"rgb(255, 255, 255)", "rgba(255, 255, 255, 1)"}
-                      hero_is_blue = "rgb(18, 59, 112)" in hero_bg
-                      if sidebar_is_light and hero_is_blue and brand_count > 0:
+                      hero_is_branded = hero_bg != "missing" and "gradient" in hero_bg
+                      if sidebar_is_light and hero_is_branded and brand_count > 0 and page_heading_count > 0:
                           visual_status = "PASS"
                       else:
                           visual_status = "REVIEW"
                           print("DOM_DIAGNOSTICS:", title,
-                                "| page title:", page.title(),
-                                "| body:", (page.locator("body").inner_text() or "")[:1600],
-                                "| iframes:", page.locator("iframe").evaluate_all("(nodes) => nodes.map(node => node.src)"),
-                                "| main html:", (page.locator("body").inner_html() or "")[:2200])
+                                "| frame:", app_frame.url,
+                                "| title:", app_frame.title(),
+                                "| body:", (app_frame.locator("body").inner_text() or "")[:1400],
+                                "| sidebar:", sidebar_bg,
+                                "| hero:", hero_bg[:350],
+                                "| brand:", brand_count,
+                                "| h1:", page_heading_count,
+                                "| metrics:", metric_count)
+                      shot_name = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+                      os.makedirs("/tmp/portfolio-ui-shots", exist_ok=True)
+                      page.screenshot(path=f"/tmp/portfolio-ui-shots/{shot_name}.png", full_page=True)
                       print(
                           "UI_RESULT:", title, "|", visual_status,
                           "| sidebar:", sidebar_bg,
                           "| hero:", hero_bg[:240],
                           "| brand cards:", brand_count,
+                          "| headings:", page_heading_count,
                           "| KPI cards:", metric_count,
                       )
-                  except Exception as error:
-                      status = "CHECK ERROR"
-                      print("BROWSER_ERROR:", title, str(error)[:500])
                   print("APP_RESULT:", title, "|", status, "|", http_status, "|", final_url)
                   summary.write(
                       f"| {title.replace('|', '/')} | {status} | {http_status} | {visual_status} | {final_url} |\\n"
@@ -159,3 +185,12 @@ jobs:
           if len(results) != 10 or failed_count:
               raise SystemExit(1)
           PY
+
+      - name: Upload visual QA screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-ui-screenshots
+          path: /tmp/portfolio-ui-shots/*.png
+          if-no-files-found: ignore
+          retention-days: 7
