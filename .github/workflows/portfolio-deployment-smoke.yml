@@ -165,6 +165,10 @@ jobs:
                           "| headings:", page_heading_count,
                           "| KPI cards:", metric_count,
                       )
+                  except Exception as error:
+                      status = "CHECK ERROR"
+                      visual_status = "REVIEW"
+                      print("BROWSER_ERROR:", title, str(error)[:700])
                   print("APP_RESULT:", title, "|", status, "|", http_status, "|", final_url)
                   summary.write(
                       f"| {title.replace('|', '/')} | {status} | {http_status} | {visual_status} | {final_url} |\\n"
