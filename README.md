@@ -50,7 +50,7 @@ A human-centred workspace for evaluating AI-generated responses and recording ev
 - 34 passing tests across Python 3.11, 3.12 and 3.13, plus Ruff lint checks.
 
 <p>
-  <a href="https://trevorsixey-ai-evaluation.streamlit.app"><img src="https://img.shields.io/badge/App%20URL-Sign--in%20required-64748B?style=flat-square&logo=streamlit&logoColor=white" alt="Live application"></a>
+  <a href="https://trevorsixey-ai-evaluation.streamlit.app"><img src="https://img.shields.io/badge/App%20URL-Sign--in%20required-64748B?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit app URL; sign-in required"></a>
   <a href="https://github.com/trevorsixey-svg/ai-evaluation-qa-toolkit"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
 </p>
 
@@ -67,7 +67,7 @@ An end-to-end analytical workflow combining exploratory analysis, adjusted stati
 - Downloadable filtered cohorts and capacity-ranked review queues.
 
 <p>
-  <a href="https://data-analytics-predictive-modelling-hujhha6c72unu37turjjf5.streamlit.app"><img src="https://img.shields.io/badge/App%20URL-Sign--in%20required-64748B?style=flat-square&logo=streamlit&logoColor=white" alt="Live dashboard"></a>
+  <a href="https://data-analytics-predictive-modelling-hujhha6c72unu37turjjf5.streamlit.app"><img src="https://img.shields.io/badge/App%20URL-Sign--in%20required-64748B?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit app URL; sign-in required"></a>
   <a href="https://github.com/trevorsixey-svg/data-analytics-predictive-modelling"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
 </p>
 
@@ -85,7 +85,7 @@ A rare-event analytics workbench for transaction-risk prioritisation, combining 
 - Structured JSON review packets and filtered CSV exports for human investigation.
 
 <p>
-  <a href="https://banking-audit-fraud-detection-yfjy5mnsfpokxapqcthmdc.streamlit.app"><img src="https://img.shields.io/badge/Live%20Application-Open-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="Live application"></a>
+  <a href="https://banking-audit-fraud-detection-yfjy5mnsfpokxapqcthmdc.streamlit.app"><img src="https://img.shields.io/badge/App%20URL-Sign--in%20required-64748B?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit app URL; sign-in required"></a>
   <a href="https://github.com/trevorsixey-svg/banking-audit-fraud-detection"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
 </p>
 
@@ -105,7 +105,7 @@ A reproducible model-lifecycle reference implementation covering training, valid
 - Docker Compose reference stack and GitHub Actions CI.
 
 <p>
-  <a href="https://enterprise-mlops-model-governance-h7qdjdxnneqz6jkhvtbfsd.streamlit.app"><img src="https://img.shields.io/badge/Live%20Dashboard-Open-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="Live dashboard"></a>
+  <a href="https://enterprise-mlops-model-governance-h7qdjdxnneqz6jkhvtbfsd.streamlit.app"><img src="https://img.shields.io/badge/App%20URL-Sign--in%20required-64748B?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit app URL; sign-in required"></a>
   <a href="https://github.com/trevorsixey-svg/enterprise-mlops-model-governance"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
 </p>
 
@@ -125,7 +125,7 @@ A reproducible event-ingestion and lakehouse project demonstrating Kafka integra
 
 <p>
   <a href="https://github.com/trevorsixey-svg/distributed-data-engineering-platform"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
-  <a href="https://distributed-data-engineering-platform-txm65vhyk9jnyhh3ekvbje.streamlit.app/"><img src="https://img.shields.io/badge/Live%20Dashboard-Open-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="Live dashboard"></a>
+  <a href="https://distributed-data-engineering-platform-txm65vhyk9jnyhh3ekvbje.streamlit.app/"><img src="https://img.shields.io/badge/App%20URL-Sign--in%20required-64748B?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit app URL; sign-in required"></a>
 </p>
 
 ### 06 · CIVICSHIELD — Nairobi Urban Resilience Digital Twin
@@ -143,7 +143,7 @@ An interactive, research-oriented digital twin that simulates synthetic Nairobi-
 - Streamlit command centre, automated tests and GitHub Actions CI.
 
 <p>
-  <a href="https://civicshield-nairobi-urban-resilience-egjyu9p2qdovkbzmwnj7nq.streamlit.app/"><img src="https://img.shields.io/badge/Live%20Dashboard-Open-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="Live dashboard"></a>
+  <a href="https://civicshield-nairobi-urban-resilience-egjyu9p2qdovkbzmwnj7nq.streamlit.app/"><img src="https://img.shields.io/badge/App%20URL-Sign--in%20required-64748B?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit app URL; sign-in required"></a>
   <a href="https://github.com/trevorsixey-svg/civicshield-nairobi-urban-resilience"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
 </p>
 
@@ -214,7 +214,7 @@ A coordinated research workbench for scholarly discovery, document analysis, evi
 <p>
   <a href="https://github.com/trevorsixey-svg/autonomous-multi-agent-ai-research-lab/tree/main/frontend"><img src="https://img.shields.io/badge/SaaS%20Frontend-Next.js-111827?style=flat-square&logo=nextdotjs" alt="Research Lab SaaS frontend"></a>
   <a href="https://github.com/trevorsixey-svg/autonomous-multi-agent-ai-research-lab/actions/workflows/frontend.yml"><img src="https://github.com/trevorsixey-svg/autonomous-multi-agent-ai-research-lab/actions/workflows/frontend.yml/badge.svg" alt="Research frontend CI"></a>
-  <a href="https://autonomous-multi-agent-ai-research-lab-duf6guwddhqxlem6hvuzvq.streamlit.app/"><img src="https://img.shields.io/badge/Live%20Application-Open-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="Live application"></a>
+  <a href="https://autonomous-multi-agent-ai-research-lab-duf6guwddhqxlem6hvuzvq.streamlit.app/"><img src="https://img.shields.io/badge/App%20URL-Sign--in%20required-64748B?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit app URL; sign-in required"></a>
   <a href="https://github.com/trevorsixey-svg/autonomous-multi-agent-ai-research-lab"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="Source code"></a>
   <img src="https://img.shields.io/badge/Next.js%20frontend-Deployment%20pending-64748B?style=flat-square" alt="Next.js frontend deployment pending">
 </p>
