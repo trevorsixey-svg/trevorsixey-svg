@@ -43,19 +43,55 @@ jobs:
           python - "$body" <<'PY'
           import re
           import sys
+          from html.parser import HTMLParser
           from pathlib import Path
+
           html = Path(sys.argv[1]).read_text(errors="replace")
-          urls = sorted(set(re.findall(r'https?://[A-Za-z0-9.-]+\.streamlit\.app/?', html)))
+
+          class ProfileParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.scripts = []
+                  self.links = []
+                  self.title = False
+                  self.title_text = []
+
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if tag == "script" and attrs.get("src"):
+                      self.scripts.append(attrs["src"])
+                  if tag == "a" and attrs.get("href"):
+                      self.links.append(attrs["href"])
+                  if tag == "title":
+                      self.title = True
+
+              def handle_endtag(self, tag):
+                  if tag == "title":
+                      self.title = False
+
+              def handle_data(self, data):
+                  if self.title:
+                      self.title_text.append(data)
+
+          parser = ProfileParser()
+          parser.feed(html)
+          urls = sorted(set(re.findall(r'https?://[A-Za-z0-9.-]+\\.streamlit\\.app/?', html)))
+          print("Profile title:", " ".join(parser.title_text).strip())
+          print("Script bundles:")
+          for src in parser.scripts:
+              print(src)
+          print("Server-rendered links:")
+          for link in parser.links:
+              print(link)
           if urls:
               for url in urls:
                   print(f"- {url}")
                   with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a") as summary:
-                      summary.write(f"- {url}\n")
+                      summary.write(f"- {url}\\n")
           else:
-              print("No app URLs were present in the server-rendered profile response.")
-              print("The profile may render its app inventory client-side; use the Streamlit profile in a browser to inspect its app cards.")
+              print("No app URLs were embedded in the server-rendered HTML; the app inventory is likely loaded client-side.")
               with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a") as summary:
-                  summary.write("No app URLs were present in the server-rendered profile response.\n")
+                  summary.write("Profile app inventory is client-rendered; see job logs for script bundle references.\\n")
           PY
           if [ "$code" != "200" ] || [ "$bytes" -lt 500 ]; then
             echo "::error title=Streamlit profile unavailable::The public profile returned HTTP $code with $bytes bytes."
