@@ -249,6 +249,12 @@ An integrated decision-support platform combining predictive churn modelling, cr
 
 ---
 
+## Application design refresh
+
+All ten Streamlit applications now share a GradeHelperAI-inspired visual system: a clean white navigation rail, navy and education-blue surfaces, warm gold accents, Manrope headings, DM Sans body text, refined KPI cards, polished charts and controls, and responsive layouts. Each application retains its own product name, icon, accent colour and specialist workflow.
+
+The refresh is presentation-layer styling only. Existing analytical calculations, datasets, model pipelines, navigation options, exports and API behaviour have been preserved. No authentication or paid infrastructure was added.
+
 ## Application deployment status
 
 All ten Streamlit applications are listed on the public [Streamlit profile](https://share.streamlit.io/user/trevorsixey-svg). On 2 December 2026, GitHub Actions used a headless browser with a fresh, unauthenticated browser context for each app. All ten profile-listed app links returned HTTP 200 without redirecting to Streamlit sign-in.
