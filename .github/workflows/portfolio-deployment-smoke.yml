@@ -121,7 +121,21 @@ jobs:
           print("PROFILE BUNDLE SOURCE:")
           print(js)
           PY
-          rm -f "$headers" "$body" "$bundle"
+          for asset in routes-CSGpNduz.js page-CSar2LvL.js index-CDJ3nEJ8.js; do
+            curl --location --silent --show-error --fail --max-time 30 "https://share.streamlit.io/-/build/assets/$asset" --output "/tmp/$asset"
+          done
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          for name in ["routes-CSGpNduz.js", "page-CSar2LvL.js", "index-CDJ3nEJ8.js"]:
+              js = Path("/tmp", name).read_text(errors="replace")
+              print("\\nASSET:", name, "bytes:", len(js))
+              strings = re.findall(r'["\x60]([^"\x60]{1,240})["\x60]', js)
+              selected = sorted(set(value for value in strings if re.search(r"profile|userName|appUrl|appList|apps|/api/|graphql", value, re.I)))
+              for value in selected[:160]:
+                  print("REFERENCE:", value)
+          PY
+          rm -f "$headers" "$body" "$bundle" /tmp/routes-CSGpNduz.js /tmp/page-CSar2LvL.js /tmp/index-CDJ3nEJ8.js
   streamlit-health:
     name: ${{ matrix.project }}
     runs-on: ubuntu-latest
