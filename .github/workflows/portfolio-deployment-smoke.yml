@@ -75,7 +75,7 @@ jobs:
 
           parser = ProfileParser()
           parser.feed(html)
-          urls = sorted(set(re.findall(r'https?://[A-Za-z0-9.-]+\\.streamlit\\.app/?', html)))
+          urls = sorted(set(re.findall(r'https?://[A-Za-z0-9.-]+\.streamlit\.app/?', html)))
           print("Profile title:", " ".join(parser.title_text).strip())
           print("Script bundles:")
           for src in parser.scripts:
@@ -87,11 +87,11 @@ jobs:
               for url in urls:
                   print(f"- {url}")
                   with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a") as summary:
-                      summary.write(f"- {url}\\n")
+                      summary.write(f"- {url}\n")
           else:
               print("No app URLs were embedded in the server-rendered HTML; the app inventory is likely loaded client-side.")
               with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a") as summary:
-                  summary.write("Profile app inventory is client-rendered; see job logs for script bundle references.\\n")
+                  summary.write("Profile app inventory is client-rendered; see job logs for script bundle references.\n")
           PY
           if [ "$code" != "200" ] || [ "$bytes" -lt 500 ]; then
             echo "::error title=Streamlit profile unavailable::The public profile returned HTTP $code with $bytes bytes."
