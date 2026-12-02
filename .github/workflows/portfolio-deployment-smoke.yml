@@ -100,7 +100,26 @@ jobs:
             exit 1
           fi
           echo "Public profile responded with HTTP $code ($bytes bytes)."
-          rm -f "$headers" "$body"
+          bundle="$(mktemp)"
+          curl --location --silent --show-error --fail --max-time 30 "https://share.streamlit.io/-/build/assets/ProfilePagePreview-VBYqXefU.js" --output "$bundle"
+          python - "$bundle" <<'PY'
+          import re
+          import sys
+          from pathlib import Path
+          js = Path(sys.argv[1]).read_text(errors="replace")
+          patterns = [
+              r'["\']([^"\']{0,100}(?:/api/|/v1/|/graphql)[^"\']{0,160})["\']',
+              r'["\']([^"\']{0,100}(?:profile|appList|userApps|applications)[^"\']{0,160})["\']',
+              r'https?://[A-Za-z0-9.-]+\.streamlit\.app/?',
+          ]
+          found = set()
+          for pattern in patterns:
+              found.update(re.findall(pattern, js, flags=re.I))
+          for item in sorted(found):
+              print("PROFILE BUNDLE REFERENCE:", item[:260])
+          print("Profile bundle bytes:", len(js))
+          PY
+          rm -f "$headers" "$body" "$bundle"
   streamlit-health:
     name: ${{ matrix.project }}
     runs-on: ubuntu-latest
