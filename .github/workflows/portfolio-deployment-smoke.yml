@@ -35,9 +35,9 @@ jobs:
           bytes="$(wc -c < "$body" | tr -d ' ')"
           {
             printf "# Streamlit profile inventory\n\n"
-            printf "- Profile URL: https://share.streamlit.io/user/trevorsixey-svg\n"
-            printf "- HTTP status: %s\n" "$code"
-            printf "- Response bytes: %s\n\n" "$bytes"
+            printf -- "- Profile URL: https://share.streamlit.io/user/trevorsixey-svg\n"
+            printf -- "- HTTP status: %s\n" "$code"
+            printf -- "- Response bytes: %s\n\n" "$bytes"
             printf "## Streamlit app links discovered in the public profile response\n\n"
           } >> "$GITHUB_STEP_SUMMARY"
           python - "$body" <<'PY'
