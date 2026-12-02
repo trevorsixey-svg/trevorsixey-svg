@@ -17,7 +17,23 @@ The following eight Streamlit URLs are listed as published applications in the p
 | Autonomous Research Lab | https://autonomous-multi-agent-ai-research-lab-duf6guwddhqxlem6hvuzvq.streamlit.app |
 | ORION AI | https://orion-enterprise-decision-intelligence-uvgg9dazrf2mgpfxfzdyrq.streamlit.app |
 
-A passing smoke check means that the public application page returned HTTP 200 with a non-empty response. It does not prove that every interactive workflow, chart, download or data operation works correctly. The deployed app must also be opened and tested in a browser.
+A passing smoke check means that an anonymous visitor received the application page with HTTP 200 and a non-empty response. A login-required result means the URL redirected to Streamlit authentication. A passing check still does not prove that every interactive workflow, chart, download or data operation works correctly.
+
+### Make the eight existing apps publicly viewable
+
+For each app in the table above:
+
+1. Sign in to [Streamlit Community Cloud](https://share.streamlit.io).
+2. Open the workspace containing the app.
+3. Select the three-dot menu beside the app and choose **Settings**.
+4. Open **Sharing**.
+5. Under **Who can view this app**, choose **This app is public and searchable**.
+6. Save the change.
+7. Re-run the [portfolio deployment smoke checks](https://github.com/trevorsixey-svg/trevorsixey-svg/actions/workflows/portfolio-deployment-smoke.yml).
+
+You can also open the app while signed in, select **Share**, and choose **Make this app public**. Only app developers can change this setting. See the official [Streamlit sharing guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/share-your-app) and [app settings guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app/app-settings).
+
+If an app does not appear in the workspace, verify its app entry point and custom subdomain in Streamlit Community Cloud before changing the portfolio link.
 
 ## 2. Streamlit applications ready to publish
 
