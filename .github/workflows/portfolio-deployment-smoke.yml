@@ -124,6 +124,11 @@ jobs:
                           visual_status = "PASS"
                       else:
                           visual_status = "REVIEW"
+                          print("DOM_DIAGNOSTICS:", title,
+                                "| page title:", page.title(),
+                                "| body:", (page.locator("body").inner_text() or "")[:1600],
+                                "| iframes:", page.locator("iframe").evaluate_all("(nodes) => nodes.map(node => node.src)"),
+                                "| main html:", (page.locator("body").inner_html() or "")[:2200])
                       print(
                           "UI_RESULT:", title, "|", visual_status,
                           "| sidebar:", sidebar_bg,
