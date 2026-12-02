@@ -17,7 +17,7 @@ The following eight Streamlit URLs are listed as published applications in the p
 | Autonomous Research Lab | https://autonomous-multi-agent-ai-research-lab-duf6guwddhqxlem6hvuzvq.streamlit.app |
 | ORION AI | https://orion-enterprise-decision-intelligence-uvgg9dazrf2mgpfxfzdyrq.streamlit.app |
 
-A passing health check means that the Streamlit server returned HTTP 200 from its health endpoint. It does not prove that every interactive workflow, chart, download or data operation works correctly. The deployed app must also be opened and tested in a browser.
+A passing smoke check means that the public application page returned HTTP 200 with a non-empty response. It does not prove that every interactive workflow, chart, download or data operation works correctly. The deployed app must also be opened and tested in a browser.
 
 ## 2. Streamlit applications ready to publish
 
