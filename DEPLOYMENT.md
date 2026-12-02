@@ -4,6 +4,24 @@ Last verified: 2 December 2026.
 
 ## 1. Public Streamlit applications
 
+### GradeHelperAI-inspired design rollout
+
+All ten Streamlit applications now use the shared portfolio design system in their live app code:
+
+- White navigation rail with navy text and blue active states.
+- Navy-to-blue hero panels with warm gold highlights.
+- Manrope headings and DM Sans body typography.
+- Refined KPI cards, chart surfaces, tabs, buttons and form controls.
+- Responsive spacing and focus/hover states.
+- Native Streamlit theme tokens aligned to the same blue, light-canvas and white-surface palette.
+
+Each project retains its own identity, accent colour and specialist dashboard. The changes are presentation-only; analytical logic, model behaviour, datasets, exports and application workflows are unchanged.
+
+**Live visual QA:** On 2 December 2026, a headless Chromium test opened all ten apps, inspected the embedded Streamlit application frame (not the outer wrapper), and verified the white sidebar, branded hero, product identity card and main heading. All ten passed. KPI cards were also detected where the app exposes them.
+
+[Open the visual QA run and download its screenshot artifact](https://github.com/trevorsixey-svg/trevorsixey-svg/actions/runs/46836017996).
+
+
 All ten Streamlit applications are listed on the public [Streamlit profile](https://share.streamlit.io/user/trevorsixey-svg).
 
 GitHub Actions used Playwright/Chromium to open the public profile, discover its actual app links, and then test every app in a separate fresh browser context with no Streamlit login cookies. All ten applications returned HTTP 200 without redirecting to Streamlit sign-in.
@@ -21,7 +39,7 @@ GitHub Actions used Playwright/Chromium to open the public profile, discover its
 | SENTINEL AI | https://ai-cybersecurity-threat-intelligence-i6okpmivokind23ewlfcey.streamlit.app/ | Public |
 | FEDERATE AI | https://federated-learning-privacy-platform-dcxr5s2xpj4utqybhvx7tw.streamlit.app/ | Public |
 
-**Verification record:** [Successful GitHub Actions run — 10/10 public apps](https://github.com/trevorsixey-svg/trevorsixey-svg/actions/runs/46831206598).
+**Public-access verification:** [10/10 applications opened anonymously](https://github.com/trevorsixey-svg/trevorsixey-svg/actions/runs/46831206598). **Visual verification:** [10/10 embedded dashboards passed the design-shell checks](https://github.com/trevorsixey-svg/trevorsixey-svg/actions/runs/46836017996).
 
 The workflow runs daily and supports manual dispatch. It discovers app URLs from the Streamlit profile instead of relying on manually maintained slugs, then uses isolated browser contexts to check anonymous access. HTTP 200 and the absence of a login redirect confirm public page access; they do not replace functional testing of every dashboard, export or data operation.
 
@@ -81,6 +99,9 @@ The portfolio preference remains to avoid paid infrastructure and unnecessary lo
 - [x] Discover all ten current application URLs from the profile.
 - [x] Open every app in a fresh browser session without login cookies.
 - [x] Confirm all ten apps return HTTP 200 without a Streamlit sign-in redirect.
+- [x] Apply the GradeHelperAI-inspired UI system to all ten Streamlit applications.
+- [x] Align native Streamlit widget colours and controls with the shared design system.
+- [x] Verify the embedded app frame, navigation rail, hero panel and product branding in all ten live dashboards.
 - [ ] Exercise at least one core workflow and one download in each app.
 - [ ] Deploy the three Next.js frontends with their matching HTTPS API URLs.
 - [ ] Verify frontend-to-API connectivity, refresh behaviour, exports and mobile layout.
