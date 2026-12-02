@@ -75,6 +75,8 @@ jobs:
 
           parser = ProfileParser()
           parser.feed(html)
+          print("PROFILE HTML SOURCE:")
+          print(html[:12000])
           urls = sorted(set(re.findall(r'https?://[A-Za-z0-9.-]+\.streamlit\.app/?', html)))
           print("Profile title:", " ".join(parser.title_text).strip())
           print("Script bundles:")
