@@ -249,6 +249,25 @@ An integrated decision-support platform combining predictive churn modelling, cr
 
 ---
 
+## Application deployment status
+
+The portfolio includes eight published Streamlit applications. The deployment smoke-check workflow tests each application's `/_stcore/health` endpoint daily and whenever this deployment register changes. A passing health check confirms server availability; it does not replace functional testing of every dashboard workflow.
+
+| Project | Public application |
+|---|---|
+| AI Evaluation & QA | [Open Streamlit app](https://trevorsixey-ai-evaluation.streamlit.app) |
+| Advanced Data Analytics | [Open Streamlit app](https://data-analytics-predictive-modelling-hujhha6c72unu37turjjf5.streamlit.app) |
+| Banking Audit | [Open Streamlit app](https://banking-audit-fraud-detection-yfjy5mnsfpokxapqcthmdc.streamlit.app) |
+| Enterprise MLOps | [Open Streamlit app](https://enterprise-mlops-model-governance-h7qdjdxnneqz6jkhvtbfsd.streamlit.app) |
+| Distributed Data Engineering | [Open Streamlit app](https://distributed-data-engineering-platform-txm65vhyk9jnyhh3ekvbje.streamlit.app) |
+| CIVICSHIELD | [Open Streamlit app](https://civicshield-nairobi-urban-resilience-egjyu9p2qdovkbzmwnj7nq.streamlit.app) |
+| Autonomous Research Lab | [Open Streamlit app](https://autonomous-multi-agent-ai-research-lab-duf6guwddhqxlem6hvuzvq.streamlit.app) |
+| ORION AI | [Open Streamlit app](https://orion-enterprise-decision-intelligence-uvgg9dazrf2mgpfxfzdyrq.streamlit.app) |
+| SENTINEL AI | [Deploy demo to Streamlit Cloud](https://share.streamlit.io/deploy?repository=trevorsixey-svg%2Fai-cybersecurity-threat-intelligence&branch=main&mainModule=app.py) |
+| FEDERATE AI | [Deploy demo to Streamlit Cloud](https://share.streamlit.io/deploy?repository=trevorsixey-svg%2Ffederated-learning-privacy-platform&branch=main&mainModule=app.py) |
+
+The separate Next.js frontends for ORION AI, SENTINEL AI and Autonomous Research Lab have passing build/type-check workflows. Their public deployment remains pending until the frontend projects are imported into a hosting account and their `ORION_API_URL`, `SENTINEL_API_URL` and `RESEARCH_API_URL` environment variables point to their separately hosted HTTPS APIs. The API deployment should be reviewed for public-demo rate limits and persistence before launch.
+
 ## Technical toolkit
 
 <p>
