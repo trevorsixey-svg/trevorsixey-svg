@@ -253,7 +253,7 @@ An integrated decision-support platform combining predictive churn modelling, cr
 
 The portfolio includes eight published Streamlit applications. The deployment smoke-check workflow tests each application's `/_stcore/health` endpoint daily and whenever this deployment register changes. A passing health check confirms server availability; it does not replace functional testing of every dashboard workflow.
 
-| Project | Public application |
+| Project | Recorded Streamlit URL (sign-in currently required) |
 |---|---|
 | AI Evaluation & QA | [Open Streamlit app](https://trevorsixey-ai-evaluation.streamlit.app) |
 | Advanced Data Analytics | [Open Streamlit app](https://data-analytics-predictive-modelling-hujhha6c72unu37turjjf5.streamlit.app) |
