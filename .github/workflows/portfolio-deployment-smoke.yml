@@ -19,6 +19,50 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+
+  streamlit-profile:
+    name: Inspect Streamlit public profile
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch public profile and discover app URLs
+        shell: bash
+        run: |
+          set -euo pipefail
+          headers="$(mktemp)"
+          body="$(mktemp)"
+          code="$(curl --location --max-redirs 5 --user-agent 'Mozilla/5.0 (compatible; PortfolioHealthCheck/1.0)' --silent --show-error --dump-header "$headers" --output "$body" --write-out '%{http_code}' --max-time 30 'https://share.streamlit.io/user/trevorsixey-svg')"
+          bytes="$(wc -c < "$body" | tr -d ' ')"
+          {
+            printf "# Streamlit profile inventory\n\n"
+            printf "- Profile URL: https://share.streamlit.io/user/trevorsixey-svg\n"
+            printf "- HTTP status: %s\n" "$code"
+            printf "- Response bytes: %s\n\n" "$bytes"
+            printf "## Streamlit app links discovered in the public profile response\n\n"
+          } >> "$GITHUB_STEP_SUMMARY"
+          python - "$body" <<'PY'
+          import re
+          import sys
+          from pathlib import Path
+          html = Path(sys.argv[1]).read_text(errors="replace")
+          urls = sorted(set(re.findall(r'https?://[A-Za-z0-9.-]+\.streamlit\.app/?', html)))
+          if urls:
+              for url in urls:
+                  print(f"- {url}")
+                  with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+                      summary.write(f"- {url}\n")
+          else:
+              print("No app URLs were present in the server-rendered profile response.")
+              print("The profile may render its app inventory client-side; use the Streamlit profile in a browser to inspect its app cards.")
+              with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+                  summary.write("No app URLs were present in the server-rendered profile response.\n")
+          PY
+          if [ "$code" != "200" ] || [ "$bytes" -lt 500 ]; then
+            echo "::error title=Streamlit profile unavailable::The public profile returned HTTP $code with $bytes bytes."
+            exit 1
+          fi
+          echo "Public profile responded with HTTP $code ($bytes bytes)."
+          rm -f "$headers" "$body"
   streamlit-health:
     name: ${{ matrix.project }}
     runs-on: ubuntu-latest
