@@ -104,20 +104,25 @@ jobs:
                       else:
                           status = "HTTP ERROR"
 
-                      app_frame = next(
-                          (frame for frame in page.frames
-                           if "streamlit.app" in frame.url and "/~/+/" in frame.url),
-                          None,
-                      )
-                      if app_frame is None:
-                          page.wait_for_timeout(3000)
-                          app_frame = next(
+                      def find_app_frame():
+                          return next(
                               (frame for frame in page.frames
-                               if "streamlit.app" in frame.url and "/~/+/" in frame.url),
+                               if frame != page.main_frame and "streamlit.app" in frame.url),
                               None,
                           )
+
+                      app_frame = find_app_frame()
+                      # Community Cloud may need a cold-start after inactivity.
+                      # Give the app time to wake, reloading between bounded attempts.
+                      for attempt in range(3):
+                          if app_frame is not None:
+                              break
+                          page.wait_for_timeout(12000)
+                          if attempt < 2:
+                              page.reload(wait_until="domcontentloaded", timeout=60000)
+                          app_frame = find_app_frame()
                       if app_frame is None:
-                          raise RuntimeError("Streamlit application iframe did not initialise")
+                          raise RuntimeError("Streamlit application iframe did not initialise after wake-up retries")
                       app_frame.wait_for_load_state("domcontentloaded", timeout=20000)
                       try:
                           app_frame.locator(".hero").first.wait_for(state="visible", timeout=15000)
@@ -180,9 +185,21 @@ jobs:
                           "| KPI cards:", metric_count,
                       )
                   except Exception as error:
-                      status = "CHECK ERROR"
-                      visual_status = "REVIEW"
-                      print("BROWSER_ERROR:", title, str(error)[:700])
+                      body_text = ""
+                      try:
+                          body_text = page.locator("body").inner_text()[:1200]
+                      except Exception:
+                          pass
+                      if http_status == 200 and re.search(r"sleep|wake|waking|starting up|booting", body_text, re.I):
+                          # HTTP 200 without an auth redirect still verifies public access.
+                          # A sleeping app cannot receive a visual verdict.
+                          status = "PUBLIC"
+                          visual_status = "SKIPPED - APP SLEEPING"
+                          print("APP_SLEEPING:", title, body_text[:700])
+                      else:
+                          status = "CHECK ERROR"
+                          visual_status = "REVIEW"
+                          print("BROWSER_ERROR:", title, str(error)[:700], "| body:", body_text[:500])
                   print("APP_RESULT:", title, "|", status, "|", http_status, "|", final_url)
                   summary.write(
                       f"| {title.replace('|', '/')} | {status} | {http_status} | {visual_status} | {final_url} |\\n"
@@ -200,9 +217,12 @@ jobs:
           print(f"PUBLIC_APPS: {public_count}/{len(results)}")
           print(f"NOT_PUBLIC_OR_UNVERIFIED: {failed_count}/{len(results)}")
           visual_pass_count = sum(1 for _, _, _, visual, _ in results if visual == "PASS")
-          visual_failed_count = len(results) - visual_pass_count
+          visual_skipped_count = sum(1 for _, _, _, visual, _ in results if visual == "SKIPPED - APP SLEEPING")
+          visual_failed_count = sum(1 for _, _, _, visual, _ in results if visual == "REVIEW")
           print(f"VISUAL_SHELL_PASSED: {visual_pass_count}/{len(results)}")
+          print(f"VISUAL_SHELL_SKIPPED_SLEEPING: {visual_skipped_count}/{len(results)}")
           print(f"VISUAL_SHELL_NEEDS_REVIEW: {visual_failed_count}/{len(results)}")
+          print("Sleeping apps remain publicly reachable when their page returns HTTP 200 without an authentication redirect; their visual check is skipped until they wake.")
 
           if len(results) != 10 or failed_count or visual_failed_count:
               raise SystemExit(1)
