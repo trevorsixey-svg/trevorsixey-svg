@@ -13,7 +13,7 @@ Building reproducible analytical systems and practical AI applications — from 
 
 <p>
   <a href="https://github.com/trevorsixey-svg"><img src="https://img.shields.io/badge/GitHub-trevorsixey--svg-181717?style=for-the-badge&logo=github" alt="GitHub"></a>
-  <a href="https://github.com/trevorsixey-svg?tab=repositories"><img src="https://img.shields.io/badge/GitHub%20Portfolio-12%20Flagship%20Projects-16877F?style=for-the-badge&logo=github&logoColor=white" alt="GitHub portfolio"></a>
+  <a href="https://github.com/trevorsixey-svg?tab=repositories"><img src="https://img.shields.io/badge/GitHub%20Portfolio-13%20Flagship%20Projects-16877F?style=for-the-badge&logo=github&logoColor=white" alt="GitHub portfolio"></a>
   <a href="https://github.com/trevorsixey-svg/trevorsixey-svg/actions/workflows/portfolio-deployment-smoke.yml"><img src="https://github.com/trevorsixey-svg/trevorsixey-svg/actions/workflows/portfolio-deployment-smoke.yml/badge.svg" alt="Portfolio deployment health checks"></a>
 </p>
 
@@ -289,6 +289,27 @@ A defensive network-observability research platform combining a Rust event engin
 <p>
   <a href="https://github.com/trevorsixey-svg/phantom-network"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="PHANTOM NETWORK source code"></a>
   <a href="https://github.com/trevorsixey-svg/phantom-network/actions"><img src="https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="PHANTOM NETWORK CI"></a>
+</p>
+
+---
+
+### 13 · ATLAS ROBOTICS — Autonomous Robotics Simulation & Intelligence
+
+A simulation-first robotics engineering platform for autonomous mobile-robot navigation, spatial perception and digital-twin experimentation.
+
+**Engineering highlights**
+- PyBullet DIRECT rigid-body simulation with a custom URDF differential-drive robot and wheel-joint control.
+- A* occupancy-grid navigation with robot-radius obstacle inflation, diagonal corner-cut prevention and unreachable-goal validation.
+- 360-degree simulated LiDAR with 48 ray casts per state snapshot.
+- FastAPI control and telemetry service for robot state, scenarios, route planning, physics stepping and world reset.
+- Next.js 15 / React Three Fiber / Three.js interactive 3D digital twin with robot, obstacle geometry, route, LiDAR visualisation and mission controls.
+- Warehouse and obstacle-course simulation scenarios.
+- Python tests and Ruff checks plus a Next.js production build in GitHub Actions.
+- Resource-conscious, CPU-first architecture using headless PyBullet; no physical robot hardware is connected in this release.
+
+<p>
+  <a href="https://github.com/trevorsixey-svg/atlas-robotics"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="ATLAS ROBOTICS source code"></a>
+  <a href="https://github.com/trevorsixey-svg/atlas-robotics/actions"><img src="https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="ATLAS ROBOTICS CI"></a>
 </p>
 
 ---
