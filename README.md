@@ -13,7 +13,7 @@ Building reproducible analytical systems and practical AI applications — from 
 
 <p>
   <a href="https://github.com/trevorsixey-svg"><img src="https://img.shields.io/badge/GitHub-trevorsixey--svg-181717?style=for-the-badge&logo=github" alt="GitHub"></a>
-  <a href="https://github.com/trevorsixey-svg?tab=repositories"><img src="https://img.shields.io/badge/GitHub%20Portfolio-11%20Flagship%20Projects-16877F?style=for-the-badge&logo=github&logoColor=white" alt="GitHub portfolio"></a>
+  <a href="https://github.com/trevorsixey-svg?tab=repositories"><img src="https://img.shields.io/badge/GitHub%20Portfolio-12%20Flagship%20Projects-16877F?style=for-the-badge&logo=github&logoColor=white" alt="GitHub portfolio"></a>
   <a href="https://github.com/trevorsixey-svg/trevorsixey-svg/actions/workflows/portfolio-deployment-smoke.yml"><img src="https://github.com/trevorsixey-svg/trevorsixey-svg/actions/workflows/portfolio-deployment-smoke.yml/badge.svg" alt="Portfolio deployment health checks"></a>
 </p>
 
@@ -266,6 +266,28 @@ An interactive planetary-intelligence research workspace combining a WebGL 3D Ea
 <p>
   <a href="https://github.com/trevorsixey-svg/nexus-earth-1.0"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="NEXUS EARTH source code"></a>
   <a href="https://github.com/trevorsixey-svg/nexus-earth-1.0/deployments"><img src="https://img.shields.io/badge/Deployment%20History-Vercel-000000?style=flat-square&logo=vercel&logoColor=white" alt="NEXUS EARTH Vercel deployment history"></a>
+</p>
+
+---
+
+### 12 · PHANTOM NETWORK — Defensive Network Forensics & Threat Intelligence
+
+A defensive network-observability research platform combining a Rust event engine, explainable detection rules and a TypeScript security operations console.
+
+**Engineering highlights**
+- Rust, Tokio and Axum event engine with normalised network-event, alert and incident models.
+- Four explainable detection rules (PN-1001 through PN-1004), evidence fields and MITRE ATT&CK references where appropriate.
+- Deterministic synthetic lab telemetry and a live-updating SOC-style analyst console.
+- SVG network topology derived from the active analysis dataset, with denied connections highlighted.
+- Operator-confirmed offline classic PCAP 2.4 Ethernet importer with a 25 MiB / 100,000-packet processing limit.
+- Metadata-only parsing for Ethernet, IPv4/IPv6, TCP/UDP, ICMP and common IPv6 extension headers; packet payloads are not retained.
+- Capture-scope declaration, source provenance, import summaries and historical-capture detection windows.
+- Next.js, React, TypeScript, Rust tests, Clippy, ESLint and GitHub Actions CI.
+- Local research deployment by default: the Rust engine binds to loopback and does not perform live scanning or unauthorised monitoring.
+
+<p>
+  <a href="https://github.com/trevorsixey-svg/phantom-network"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="PHANTOM NETWORK source code"></a>
+  <a href="https://github.com/trevorsixey-svg/phantom-network/actions"><img src="https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="PHANTOM NETWORK CI"></a>
 </p>
 
 ---
