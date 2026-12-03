@@ -55,7 +55,7 @@ Official guidance: [Share your app](https://docs.streamlit.io/deploy/streamlit-c
 
 ## 3. Next.js frontends
 
-Three separate Next.js frontends are present in GitHub. Their type-check and production-build workflows pass. They are source-ready, but they are not yet confirmed as public production deployments.
+Three Next.js frontends (ORION AI, SENTINEL AI and Autonomous Research Lab) are source-ready; their type-check and production-build workflows pass, but their public production deployments remain pending. NEXUS EARTH is a fourth, separate Next.js application with a successful Vercel preview deployment.
 
 | Project | Vercel root directory | Required API environment variable |
 |---|---|---|
@@ -71,6 +71,16 @@ For each frontend:
 4. Use `npm install` and `npm run build` (Vercel normally detects these automatically).
 5. Add the matching environment variable with the base URL of the separately deployed HTTPS FastAPI service. Do not append `/docs`, `/health` or another route.
 6. Deploy a preview first, test it, then promote it to production.
+
+### NEXUS EARTH preview
+
+NEXUS EARTH is deployed separately from the three API-backed frontends above. Its current research-preview build uses the repository root as the Vercel root directory and does not require a user API key for the configured public NASA EONET, USGS and NASA GIBS sources.
+
+- Source: [trevorsixey-svg/nexus-earth-1.0](https://github.com/trevorsixey-svg/nexus-earth-1.0)
+- Deployment history: [GitHub deployments](https://github.com/trevorsixey-svg/nexus-earth-1.0/deployments)
+- Vercel project: [nexus-earth-1-0](https://vercel.com/mine-4c36/nexus-earth-1-0)
+
+The deployment status check confirms that the latest preview build passed. Use the deployment history to open the current preview URL; a stable custom production domain has not yet been recorded here.
 
 ### FastAPI service entry points
 
@@ -106,6 +116,7 @@ The portfolio preference remains to avoid paid infrastructure and unnecessary lo
 - [x] Repair sidebar caption, helper-text and primary-button contrast across all ten applications.
 - [x] Verify sidebar caption colour/opacity, navigation labels and primary-button text in clean browser sessions.
 - [x] Verify the embedded app frame, navigation rail, hero panel and product branding in all ten live dashboards.
+- [x] Add NEXUS EARTH as flagship project eleven and document its Vercel preview deployment.
 - [ ] Exercise at least one core workflow and one download in each app.
 - [ ] Deploy the three Next.js frontends with their matching HTTPS API URLs.
 - [ ] Verify frontend-to-API connectivity, refresh behaviour, exports and mobile layout.
