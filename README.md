@@ -299,6 +299,8 @@ The [deployment verification workflow](https://github.com/trevorsixey-svg/trevor
 
 The separate Next.js frontends for ORION AI, SENTINEL AI and Autonomous Research Lab have passing build/type-check workflows. Their public deployment remains pending until the frontend projects are imported into a hosting account and their `ORION_API_URL`, `SENTINEL_API_URL` and `RESEARCH_API_URL` environment variables point to their separately hosted HTTPS APIs. The API deployment should be reviewed for public-demo rate limits and persistence before launch.
 
+NEXUS EARTH is a separate fourth Next.js application using Three-Globe and public NASA/USGS data sources. Its Vercel preview build is successful and requires no API key for the current feeds. The [source repository](https://github.com/trevorsixey-svg/nexus-earth-1.0) and [Vercel deployment history](https://github.com/trevorsixey-svg/nexus-earth-1.0/deployments) are linked in its featured-project entry; a stable custom production domain has not yet been recorded.
+
 See [DEPLOYMENT.md](DEPLOYMENT.md) for the verified live application register, automated browser checks and Next.js/API deployment settings.
 
 ## Technical toolkit
