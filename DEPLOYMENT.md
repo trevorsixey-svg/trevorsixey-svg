@@ -110,7 +110,22 @@ Offline PCAP import remains available for local authorised analysis only; public
 
 The next engineering milestones are SQLite persistence with an append-only incident audit trail, richer offline forensic correlation, additional explainable anomaly analytics and authenticated analyst operations.
 
-## 5. Public-demo safety and persistence
+## 5. ATLAS ROBOTICS — local simulation project
+
+[ATLAS ROBOTICS source repository](https://github.com/trevorsixey-svg/atlas-robotics)
+
+ATLAS ROBOTICS is currently a local simulation-first engineering project. It is not yet a public hosted application.
+
+- **Simulation engine:** Python 3.11, PyBullet DIRECT, FastAPI and a custom differential-drive URDF.
+- **Web console:** Next.js 15, React Three Fiber and Three.js in the `web` directory.
+- **Local API:** `http://127.0.0.1:8000`; start with `python -m atlas_robotics.main` from the repository root.
+- **Local frontend:** `http://localhost:3000`; run `npm install` and `npm run dev` from `web`.
+- **Tests:** GitHub Actions validates Python lint/tests and the Next.js production build.
+- **Deployment status:** no public API or Vercel URL has been configured. The API stores one simulation in process memory and is intended for local development at this stage.
+
+The initial release contains PyBullet physics, A* grid navigation, 48-ray simulated LiDAR, two obstacle scenarios and an interactive 3D digital twin. It does not connect to physical robots. Before public hosting, the API needs a safe demo/session model, resource limits and appropriate isolation; before hardware use, it needs a separate hardware safety architecture and formal risk review.
+
+## 6. Public-demo safety and persistence
 
 The current APIs are portfolio demonstrations and do not provide authenticated user accounts. Before exposing the FastAPI services publicly:
 
@@ -123,7 +138,7 @@ The current APIs are portfolio demonstrations and do not provide authenticated u
 
 The portfolio preference remains to avoid paid infrastructure and unnecessary login systems. The Next.js frontends should be marked as deployment-pending until their API hosting, environment variables and public-demo safeguards are configured.
 
-## 6. Verification checklist
+## 7. Verification checklist
 
 - [x] Confirm the Streamlit public profile is accessible.
 - [x] Discover all ten current application URLs from the profile.
