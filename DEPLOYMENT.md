@@ -92,19 +92,23 @@ The deployment status check confirms that the latest preview build passed. Use t
 
 The API service must be deployed separately from the Next.js frontend. The frontend cannot use the Streamlit URL as its API base URL.
 
-## 4. PHANTOM NETWORK — local defensive research project
+## 4. PHANTOM NETWORK — Koyeb + Vercel deployment
 
-[PHANTOM NETWORK source repository](https://github.com/trevorsixey-svg/phantom-network)
+[PHANTOM NETWORK source repository](https://github.com/trevorsixey-svg/phantom-network) · [Deployment guide](https://github.com/trevorsixey-svg/phantom-network/blob/main/DEPLOYMENT.md)
 
-PHANTOM NETWORK currently runs as a local research stack rather than a public hosted service:
+The deployment target is prepared as a public read-only portfolio demo:
 
-- Rust API engine: `http://127.0.0.1:8787` (loopback binding by default).
-- Next.js analyst console: `console/` in the repository, run locally with `npm run dev`.
-- Public hosting is not configured; do not list a Vercel or Streamlit live-app URL for this project yet.
-- Offline PCAP import requires explicit operator confirmation and a declared capture scope. Version 1 accepts classic PCAP 2.4 Ethernet files, processes metadata only, and does not retain packet payloads.
-- The imported capture replaces the current in-memory analysis window. Recent import summaries and incident states are not yet persisted across engine restarts.
+- **Backend:** Rust/Axum API on Koyeb Free, built from the repository-root multi-stage Dockerfile.
+- **Frontend:** Next.js analyst console on Vercel, using the `console` root directory.
+- **Security posture:** `PHANTOM_READ_ONLY=true`; incident mutations, lab regeneration and PCAP uploads are disabled for public visitors.
+- **Networking:** backend binds to `0.0.0.0` and Koyeb's assigned `PORT`; CORS is restricted to the exact Vercel origin.
+- **Status:** repository and CI are deployment-ready; live service URLs will be added after Koyeb health checks and the Vercel browser test pass.
 
-The next engineering milestones are SQLite persistence with an append-only incident audit trail, richer offline forensic correlation, additional explainable anomaly analytics, and a hardened optional deployment profile.
+Koyeb Free has one 512 MB / 0.1 vCPU web instance per organization and scales to zero after one hour without traffic. Current telemetry and incident state are in memory and reset when the service restarts or sleeps. This is a portfolio demonstration, not a production SOC.
+
+Offline PCAP import remains available for local authorised analysis only; public uploads are disabled. Version 1 accepts classic PCAP 2.4 Ethernet captures, processes metadata only and does not retain packet payloads.
+
+The next engineering milestones are SQLite persistence with an append-only incident audit trail, richer offline forensic correlation, additional explainable anomaly analytics and authenticated analyst operations.
 
 ## 5. Public-demo safety and persistence
 

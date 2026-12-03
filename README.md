@@ -283,7 +283,8 @@ A defensive network-observability research platform combining a Rust event engin
 - Metadata-only parsing for Ethernet, IPv4/IPv6, TCP/UDP, ICMP and common IPv6 extension headers; packet payloads are not retained.
 - Capture-scope declaration, source provenance, import summaries and historical-capture detection windows.
 - Next.js, React, TypeScript, Rust tests, Clippy, ESLint and GitHub Actions CI.
-- Local research deployment by default: the Rust engine binds to loopback and does not perform live scanning or unauthorised monitoring.
+- Deployment prepared as a public read-only portfolio demo: Rust/Axum backend on Koyeb Free and Next.js console on Vercel; live rollout is pending health and browser verification.
+- Koyeb runtime binds to the platform-provided port on `0.0.0.0`; CORS is restricted to the exact Vercel origin. Public incident mutations, lab regeneration and PCAP uploads are disabled.
 
 <p>
   <a href="https://github.com/trevorsixey-svg/phantom-network"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="PHANTOM NETWORK source code"></a>
