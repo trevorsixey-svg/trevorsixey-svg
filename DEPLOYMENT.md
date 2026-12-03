@@ -92,7 +92,21 @@ The deployment status check confirms that the latest preview build passed. Use t
 
 The API service must be deployed separately from the Next.js frontend. The frontend cannot use the Streamlit URL as its API base URL.
 
-## 4. Public-demo safety and persistence
+## 4. PHANTOM NETWORK — local defensive research project
+
+[PHANTOM NETWORK source repository](https://github.com/trevorsixey-svg/phantom-network)
+
+PHANTOM NETWORK currently runs as a local research stack rather than a public hosted service:
+
+- Rust API engine: `http://127.0.0.1:8787` (loopback binding by default).
+- Next.js analyst console: `console/` in the repository, run locally with `npm run dev`.
+- Public hosting is not configured; do not list a Vercel or Streamlit live-app URL for this project yet.
+- Offline PCAP import requires explicit operator confirmation and a declared capture scope. Version 1 accepts classic PCAP 2.4 Ethernet files, processes metadata only, and does not retain packet payloads.
+- The imported capture replaces the current in-memory analysis window. Recent import summaries and incident states are not yet persisted across engine restarts.
+
+The next engineering milestones are SQLite persistence with an append-only incident audit trail, richer offline forensic correlation, additional explainable anomaly analytics, and a hardened optional deployment profile.
+
+## 5. Public-demo safety and persistence
 
 The current APIs are portfolio demonstrations and do not provide authenticated user accounts. Before exposing the FastAPI services publicly:
 
@@ -105,7 +119,7 @@ The current APIs are portfolio demonstrations and do not provide authenticated u
 
 The portfolio preference remains to avoid paid infrastructure and unnecessary login systems. The Next.js frontends should be marked as deployment-pending until their API hosting, environment variables and public-demo safeguards are configured.
 
-## 5. Verification checklist
+## 6. Verification checklist
 
 - [x] Confirm the Streamlit public profile is accessible.
 - [x] Discover all ten current application URLs from the profile.
