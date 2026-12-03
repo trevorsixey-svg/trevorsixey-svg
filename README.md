@@ -13,7 +13,7 @@ Building reproducible analytical systems and practical AI applications — from 
 
 <p>
   <a href="https://github.com/trevorsixey-svg"><img src="https://img.shields.io/badge/GitHub-trevorsixey--svg-181717?style=for-the-badge&logo=github" alt="GitHub"></a>
-  <a href="https://github.com/trevorsixey-svg?tab=repositories"><img src="https://img.shields.io/badge/GitHub%20Portfolio-10%20Flagship%20Projects-16877F?style=for-the-badge&logo=github&logoColor=white" alt="GitHub portfolio"></a>
+  <a href="https://github.com/trevorsixey-svg?tab=repositories"><img src="https://img.shields.io/badge/GitHub%20Portfolio-11%20Flagship%20Projects-16877F?style=for-the-badge&logo=github&logoColor=white" alt="GitHub portfolio"></a>
   <a href="https://github.com/trevorsixey-svg/trevorsixey-svg/actions/workflows/portfolio-deployment-smoke.yml"><img src="https://github.com/trevorsixey-svg/trevorsixey-svg/actions/workflows/portfolio-deployment-smoke.yml/badge.svg" alt="Portfolio deployment health checks"></a>
 </p>
 
@@ -32,6 +32,7 @@ My current project work spans:
 - **Financial analytics:** rare-event classification, transparent transaction-audit rules and human-review prioritisation.
 - **MLOps and governance:** reproducible training, validation gates, experiment tracking, inference APIs and drift screening.
 - **Multi-agent research intelligence:** coordinated scholarly discovery, evidence retrieval, source traceability, critical review and citation auditing.
+- **Geospatial and planetary intelligence:** interactive Earth visualization, environmental-event discovery and satellite-imagery processing with traceable public data sources.
 
 I aim to build systems that are not only demonstrable, but also documented, testable and clear about their assumptions.
 
@@ -247,6 +248,26 @@ An integrated decision-support platform combining predictive churn modelling, cr
   <img src="https://img.shields.io/badge/Next.js%20frontend-Deployment%20pending-64748B?style=flat-square" alt="Next.js frontend deployment pending">
 </p>
 
+
+### 11 · NEXUS EARTH — Planetary Intelligence Workspace
+
+An interactive planetary-intelligence research workspace combining a WebGL 3D Earth with traceable environmental-event records and NASA satellite-derived imagery.
+
+**Engineering highlights**
+- Interactive Three-Globe / Three.js Earth with orbit, zoom, atmosphere and selectable event markers.
+- NASA EONET v3 environmental-event catalogue with USGS GeoJSON earthquake records as a secondary live source.
+- Searchable environmental signals, category filters, 30/90/180-day event windows and event-level coordinate/source inspection.
+- NASA GIBS MODIS Terra corrected-reflectance true-colour imagery paired with its date-matched no-data mask.
+- Sharp-based equirectangular texture processing: valid mask pixels are preserved, missing satellite swaths become transparent, and the Blue Marble base remains visible underneath.
+- Same-origin imagery proxy, fallback diagnostics, source provenance and bounded server-side requests.
+- Next.js App Router, React, TypeScript, Vitest, ESLint and GitHub Actions quality checks.
+- Vercel deployment workflow with no additional paid infrastructure or authentication requirement.
+
+<p>
+  <a href="https://github.com/trevorsixey-svg/nexus-earth-1.0"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="NEXUS EARTH source code"></a>
+  <a href="https://github.com/trevorsixey-svg/nexus-earth-1.0/deployments"><img src="https://img.shields.io/badge/Deployment%20History-Vercel-000000?style=flat-square&logo=vercel&logoColor=white" alt="NEXUS EARTH Vercel deployment history"></a>
+</p>
+
 ---
 
 ## Application design refresh
@@ -284,6 +305,10 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for the verified live application register, a
 
 <p>
   <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=threedotjs&logoColor=white" alt="Three.js">
+  <img src="https://img.shields.io/badge/Sharp-99CC00?style=flat-square" alt="Sharp">
   <img src="https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white" alt="Pandas">
   <img src="https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white" alt="NumPy">
   <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white" alt="scikit-learn">
