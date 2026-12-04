@@ -333,10 +333,10 @@ Coverage reporting is now included in CI for the 11 Python-based projects. These
 | Project | Initial coverage |
 |---|---:|
 | AI Evaluation & QA | 47% |
-| Data Analytics & Predictive Modelling | 28% |
-| Banking Audit & Fraud Detection | 39% |
-| Enterprise MLOps | 31% |
-| Distributed Data Engineering | 39% |
+| Data Analytics & Predictive Modelling | 51% |
+| Banking Audit & Fraud Detection | 49% |
+| Enterprise MLOps | 44% |
+| Distributed Data Engineering | 44% |
 | CIVICSHIELD | 59% |
 | FEDERATE AI | 49% |
 | SENTINEL AI | 66% |
