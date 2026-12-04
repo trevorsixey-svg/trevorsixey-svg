@@ -314,6 +314,38 @@ A simulation-first robotics engineering platform for autonomous mobile-robot nav
 
 ---
 
+## Engineering quality and security baseline
+
+The 13 flagship repositories are maintained with a common engineering baseline:
+
+- A project-specific `SECURITY.md` and responsible-use guidance.
+- Dependabot configuration matched to the actual dependency manifests.
+- CodeQL security-analysis workflows and project CI on the default branch.
+- Automated tests, linting and dependency-consistency checks where applicable.
+- Pull-request templates plus project-specific bug-report and feature-request forms.
+
+**Latest verified CI snapshot — 4 December 2026:** the Python/TypeScript/Rust CI and CodeQL workflows completed successfully across all 13 flagship repositories. PHANTOM NETWORK additionally validates Rust formatting, Clippy, Rust tests, its Docker image, TypeScript, ESLint, frontend tests and the production console build.
+
+### Python branch-coverage baselines
+
+Coverage reporting is now included in CI for the 11 Python-based projects. These are initial measurements, not quality thresholds; untested UI entrypoints and optional integration paths remain visible in the reports. No minimum coverage gate is enforced until the baseline has been reviewed and the most important uncovered paths have tests.
+
+| Project | Initial coverage |
+|---|---:|
+| AI Evaluation & QA | 47% |
+| Data Analytics & Predictive Modelling | 28% |
+| Banking Audit & Fraud Detection | 39% |
+| Enterprise MLOps | 31% |
+| Distributed Data Engineering | 39% |
+| CIVICSHIELD | 59% |
+| FEDERATE AI | 49% |
+| SENTINEL AI | 66% |
+| Autonomous Research Lab | 56% |
+| ORION AI | 52% |
+| ATLAS ROBOTICS | 87% |
+
+NEXUS EARTH and PHANTOM NETWORK use TypeScript/Rust test pipelines and are tracked separately from this Python coverage table.
+
 ## Application design refresh
 
 All ten Streamlit applications now share a GradeHelperAI-inspired visual system: a clean white navigation rail, navy and education-blue surfaces, warm gold accents, Manrope headings, DM Sans body text, refined KPI cards, polished charts and controls, and responsive layouts. Each application retains its own product name, icon, accent colour and specialist workflow.
