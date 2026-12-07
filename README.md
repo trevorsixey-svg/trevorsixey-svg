@@ -212,7 +212,7 @@ A coordinated research workbench for scholarly discovery, document analysis, evi
 - Persistent SQLite research history, agent execution events and a FastAPI REST interface.
 - Streamlit research workspace, evidence inspection, run history and governance views.
 - Dedicated Next.js research workspace with new-run creation, agent timelines, source library, evidence review and citation audit.
-- Deterministic demonstration mode, optional model-assisted synthesis, Docker configuration, 29 passing tests and 96% Python source coverage.
+- Deterministic demonstration mode, optional model-assisted synthesis, Docker configuration, 30 passing tests and 96% Python source coverage.
 - Print-ready HTML and complete JSON research-report exports.
 - Searchable run history, source-library filters and side-by-side comparison of saved research runs.
 
