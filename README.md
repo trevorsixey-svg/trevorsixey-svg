@@ -266,6 +266,7 @@ An interactive planetary-intelligence research workspace combining a WebGL 3D Ea
 - Same-origin imagery proxy, fallback diagnostics, source provenance and bounded server-side requests.
 - Next.js App Router, React, TypeScript, Vitest, ESLint and GitHub Actions quality checks.
 - Vercel deployment workflow with no additional paid infrastructure or authentication requirement.
+- 12 passing Vitest tests, TypeScript type-check, ESLint and Next.js production build in CI.
 
 <p>
   <a href="https://github.com/trevorsixey-svg/nexus-earth-1.0"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="NEXUS EARTH source code"></a>
@@ -286,7 +287,7 @@ A defensive network-observability research platform combining a Rust event engin
 - Operator-confirmed offline classic PCAP 2.4 Ethernet importer with a 25 MiB / 100,000-packet processing limit.
 - Metadata-only parsing for Ethernet, IPv4/IPv6, TCP/UDP, ICMP and common IPv6 extension headers; packet payloads are not retained.
 - Capture-scope declaration, source provenance, import summaries and historical-capture detection windows.
-- Next.js, React, TypeScript, Rust tests, Clippy, ESLint and GitHub Actions CI.
+- Next.js, React and TypeScript console; 13 passing Rust unit tests, rustfmt, Clippy, frontend checks and Docker image build in GitHub Actions CI.
 - Deployment prepared as a public read-only portfolio demo: Rust/Axum backend on Koyeb Free and Next.js console on Vercel; live rollout is pending health and browser verification.
 - Koyeb runtime binds to the platform-provided port on `0.0.0.0`; CORS is restricted to the exact Vercel origin. Public incident mutations, lab regeneration and PCAP uploads are disabled.
 
