@@ -335,7 +335,7 @@ The 13 flagship repositories are maintained with a common engineering baseline:
 
 Coverage reporting is included in CI for the 11 Python-based projects. The figures below are the latest verified branch-coverage results for the importable application packages, excluding untested Streamlit entrypoint scripts. They are not minimum quality gates; optional integrations and remaining uncovered paths continue to be reported.
 
-| Project | Initial coverage |
+| Project | Latest source coverage |
 |---|---:|
 | AI Evaluation & QA | 92% |
 | Data Analytics & Predictive Modelling | 91% |
