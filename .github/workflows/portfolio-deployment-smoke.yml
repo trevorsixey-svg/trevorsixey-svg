@@ -148,8 +148,13 @@ jobs:
                       radio_color = radio_label.first.evaluate("(node) => getComputedStyle(node).color") if radio_label.count() else "not present"
                       primary_buttons = app_frame.locator('button[kind="primary"], button[data-testid*="primary"]')
                       primary_styles = primary_buttons.evaluate_all(
-                          "(nodes) => nodes.map(node => ({color: getComputedStyle(node).color, textFill: getComputedStyle(node).webkitTextFillColor, background: getComputedStyle(node).backgroundImage}))"
+                          "(nodes) => nodes.map(node => ({color: getComputedStyle(node).color, textFill: getComputedStyle(node).webkitTextFillColor, background: getComputedStyle(node).backgroundImage, backgroundColor: getComputedStyle(node).backgroundColor, inlineStyle: node.getAttribute('style'), outerHTML: node.outerHTML.slice(0, 900), parentClass: node.parentElement?.className || '', parentHTML: node.parentElement?.outerHTML.slice(0, 500) || ''}))"
                       )
+                      accessibility_style_marker = app_frame.locator("style").evaluate_all(
+                          "(nodes) => nodes.some(node => (node.textContent || '').includes('PORTFOLIO_PRIMARY_BUTTON_CONTRAST_V2'))"
+                      )
+                      print("ACCESSIBILITY_STYLE_MARKER:", title, accessibility_style_marker)
+                      print("PRIMARY_BUTTON_DOM:", title, primary_styles[:4])
                       caption_ok = all(item["color"] == "rgb(83, 101, 122)" and item["opacity"] == "1" for item in caption_styles)
                       nav_ok = radio_color in {"not present", "rgb(51, 70, 92)", "rgb(18, 59, 112)"}
                       primary_ok = all(item["color"] == "rgb(255, 255, 255)" and item["textFill"] == "rgb(255, 255, 255)" for item in primary_styles)
