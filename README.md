@@ -266,6 +266,7 @@ An interactive planetary-intelligence research workspace combining a WebGL 3D Ea
 - Same-origin imagery proxy, fallback diagnostics, source provenance and bounded server-side requests.
 - Next.js App Router, React, TypeScript, Vitest, ESLint and GitHub Actions quality checks.
 - Vercel deployment workflow with no additional paid infrastructure or authentication requirement.
+- GitHub CI and CodeQL pass on the SHA-256 checkout repair branch; Vercel preview deployment checks remain unresolved, so a successful public deployment is not yet verified.
 - 12 passing Vitest tests, TypeScript type-check, ESLint and Next.js production build in CI.
 
 <p>
@@ -329,7 +330,7 @@ The 13 flagship repositories are maintained with a common engineering baseline:
 - Automated tests, linting and dependency-consistency checks where applicable.
 - Pull-request templates plus project-specific bug-report and feature-request forms.
 
-**Latest verified CI snapshot — 7 December 2026:** the latest main-branch CI and CodeQL workflows passed across all 13 flagship repositories. PHANTOM NETWORK additionally validates Rust formatting, Clippy, Rust tests, its Docker image, TypeScript, ESLint, frontend tests and the production console build.
+**Latest verified CI snapshot — 7 December 2026:** main-branch CI and CodeQL pass for 12 of the 13 flagship repositories. NEXUS EARTH's SHA-256 checkout repair branch passes GitHub CI and CodeQL, but its pull request remains open because both Vercel preview checks are failing; the main branch still has the earlier CI failure. PHANTOM NETWORK additionally validates Rust formatting, Clippy, Rust tests, its Docker image, TypeScript, ESLint, frontend tests and the production console build.
 
 ### Python branch-coverage baselines
 
@@ -380,7 +381,7 @@ The [deployment verification workflow](https://github.com/trevorsixey-svg/trevor
 
 The separate Next.js frontends for ORION AI, SENTINEL AI and Autonomous Research Lab have passing build/type-check workflows. Their public deployment remains pending until the frontend projects are imported into a hosting account and their `ORION_API_URL`, `SENTINEL_API_URL` and `RESEARCH_API_URL` environment variables point to their separately hosted HTTPS APIs. The API deployment should be reviewed for public-demo rate limits and persistence before launch.
 
-NEXUS EARTH is a separate fourth Next.js application using Three-Globe and public NASA/USGS data sources. Its Vercel preview build is successful and requires no API key for the current feeds. The [source repository](https://github.com/trevorsixey-svg/nexus-earth-1.0) and [Vercel deployment history](https://github.com/trevorsixey-svg/nexus-earth-1.0/deployments) are linked in its featured-project entry; a stable custom production domain has not yet been recorded.
+NEXUS EARTH is a separate fourth Next.js application using Three-Globe and public NASA/USGS data sources. Its GitHub Actions CI and CodeQL checks pass on the SHA-256 checkout repair branch. Both Vercel preview deployment checks are still failing, so the public Vercel deployment is not yet verified; the Vercel build logs need to be inspected before merging the repair PR. The [source repository](https://github.com/trevorsixey-svg/nexus-earth-1.0) and [Vercel deployment history](https://github.com/trevorsixey-svg/nexus-earth-1.0/deployments) are linked in its featured-project entry.
 
 See [DEPLOYMENT.md](DEPLOYMENT.md) for the verified live application register, automated browser checks and Next.js/API deployment settings.
 
