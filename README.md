@@ -48,7 +48,7 @@ A human-centred workspace for evaluating AI-generated responses and recording ev
 - Exact-prompt and task-category matched model/version comparisons.
 - Reviewer agreement, panel-median alignment heatmaps and adjudication notes.
 - Spreadsheet-safe CSV, detailed JSON and print-ready HTML reports.
-- 34 passing tests across Python 3.11, 3.12 and 3.13, plus Ruff lint checks.
+- 38 passing tests across Python 3.11, 3.12 and 3.13; 92% Python source coverage; Ruff lint checks.
 
 <p>
   <a href="https://trevorsixey-ai-evaluation.streamlit.app"><img src="https://img.shields.io/badge/Live%20App-Verified%20Public-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="Public Streamlit application verified"></a>
@@ -64,6 +64,7 @@ An end-to-end analytical workflow combining exploratory analysis, adjusted stati
 - Adjusted binomial GLM with HC3 robust standard errors.
 - Chronological training, validation and test partitions.
 - Comparative predictive modelling and calibration diagnostics.
+- 27 passing tests across Python 3.11, 3.12 and 3.13; 91% Python source coverage.
 - Interactive churn-risk exploration with cohort filters, threshold diagnostics and review-capacity simulation.
 - Downloadable filtered cohorts and capacity-ranked review queues.
 
@@ -84,6 +85,7 @@ A rare-event analytics workbench for transaction-risk prioritisation, combining 
 - Permutation importance, PSI drift screening and subgroup diagnostics.
 - Filterable transaction investigation queue with point-in-time transaction context and deterministic audit-rule evidence.
 - Structured JSON review packets and filtered CSV exports for human investigation.
+- 24 passing tests across Python 3.11, 3.12 and 3.13; 95% Python source coverage.
 
 <p>
   <a href="https://banking-audit-fraud-detection-yfjy5mnsfpokxapqcthmdc.streamlit.app"><img src="https://img.shields.io/badge/Live%20App-Verified%20Public-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="Public Streamlit application verified"></a>
@@ -104,6 +106,7 @@ A reproducible model-lifecycle reference implementation covering training, valid
 - Offline prediction-monitoring workspace with threshold, alert-rate, precision, recall and specificity diagnostics.
 - Configurable synthetic feature-drift stress tests with reference-versus-shifted distribution comparisons.
 - Docker Compose reference stack and GitHub Actions CI.
+- 29 passing tests across Python 3.11, 3.12 and 3.13; 92% Python source coverage.
 
 <p>
   <a href="https://enterprise-mlops-model-governance-h7qdjdxnneqz6jkhvtbfsd.streamlit.app"><img src="https://img.shields.io/badge/Live%20App-Verified%20Public-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="Public Streamlit application verified"></a>
@@ -121,6 +124,7 @@ A reproducible event-ingestion and lakehouse project demonstrating Kafka integra
 - DuckDB SQL over Parquet, with a Streamlit dashboard.
 - Optional PySpark aggregation, MinIO object storage and Airflow orchestration.
 - Benchmark protocol, automated tests and GitHub Actions CI.
+- 27 passing tests across Python 3.11, 3.12 and 3.13; 92% Python source coverage.
 - Immutable run-scoped Bronze/Silver/Gold snapshots with SHA-256 artifact fingerprints.
 - Append-only run history, quality/duration trends and selected-run lineage inspection.
 
@@ -141,7 +145,7 @@ An interactive, research-oriented digital twin that simulates synthetic Nairobi-
 - Comparative strategies: no intervention, targeted drainage and emergency-corridor clearance.
 - Transparent multi-criteria ranking, resilience indicators and downloadable scenario reports.
 - Matched rainfall-intensity sensitivity experiments, intervention robustness rankings and strategy-by-hazard heatmaps.
-- Streamlit command centre, automated tests and GitHub Actions CI.
+- Streamlit command centre, 35 passing tests across Python 3.11, 3.12 and 3.13, and 87% Python source coverage.
 
 <p>
   <a href="https://civicshield-nairobi-urban-resilience-egjyu9p2qdovkbzmwnj7nq.streamlit.app/"><img src="https://img.shields.io/badge/Live%20App-Verified%20Public-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="Public Streamlit application verified"></a>
@@ -161,7 +165,7 @@ A reproducible federated-learning research platform for collaborative model trai
 - Pairwise mask-cancellation demonstration, clearly distinguished from cryptographic secure aggregation.
 - Centralised benchmark, communication-round convergence and privacy–utility analysis.
 - Matched Gaussian-noise privacy–utility sweeps with accuracy, F1, ROC-AUC, Brier score and simulator epsilon estimates.
-- Premium Streamlit research workbench, reproducible experiments and automated tests.
+- Premium Streamlit research workbench, reproducible experiments, 20 passing tests and 96% Python source coverage.
 
 <p>
   <a href="https://federated-learning-privacy-platform-dcxr5s2xpj4utqybhvx7tw.streamlit.app/"><img src="https://img.shields.io/badge/Live%20App-Verified%20Public-16877F?style=flat-square&logo=streamlit&logoColor=white" alt="FEDERATE AI live application"></a>
@@ -182,7 +186,7 @@ An explainable defensive security analytics workbench combining supervised intru
 - Interactive SOC command centre, network relationship graph and threat-hunting workspace.
 - Source-IP filtering and event-level evidence drill-down across model, anomaly, rule, IOC and ATT&CK signals.
 - Expanded evidence exports with spreadsheet-formula protection.
-- FastAPI scoring endpoints, reproducible synthetic telemetry and automated tests.
+- FastAPI scoring endpoints, reproducible synthetic telemetry, 22 passing tests and 90% Python source coverage.
 - Dedicated Next.js SOC frontend with command centre, threat hunting, incident queue, IOC intelligence and flow-scoring laboratory.
 
 <p>
@@ -208,7 +212,7 @@ A coordinated research workbench for scholarly discovery, document analysis, evi
 - Persistent SQLite research history, agent execution events and a FastAPI REST interface.
 - Streamlit research workspace, evidence inspection, run history and governance views.
 - Dedicated Next.js research workspace with new-run creation, agent timelines, source library, evidence review and citation audit.
-- Deterministic demonstration mode, optional model-assisted synthesis, Docker configuration and automated CI.
+- Deterministic demonstration mode, optional model-assisted synthesis, Docker configuration, 29 passing tests and 96% Python source coverage.
 - Print-ready HTML and complete JSON research-report exports.
 - Searchable run history, source-library filters and side-by-side comparison of saved research runs.
 
@@ -235,7 +239,7 @@ An integrated decision-support platform combining predictive churn modelling, cr
 - Monte Carlo revenue and operating-profit scenario analysis.
 - SciPy HiGHS linear-programming budget allocation with explicit channel constraints.
 - FastAPI service, Streamlit executive workspace, SQLite decision archive and Docker configuration.
-- 31 automated tests and Ruff lint checks passing across Python 3.11, 3.12 and 3.13.
+- 53 automated tests and Ruff lint checks passing across Python 3.11, 3.12 and 3.13; 89% Python source coverage.
 - Dedicated Next.js enterprise workspace with a validated CSV/XLSX dataset library, three-model churn comparison, customer-level holdout risk, AIPW analysis, configurable forecasting, Monte Carlo scenario comparison, adjustable budget constraints and decision archive.
 - Executive customer-cohort insights, summary-only HTML/Excel reporting and a decision-governance workflow with ownership, review status and audit history.
 
@@ -262,6 +266,7 @@ An interactive planetary-intelligence research workspace combining a WebGL 3D Ea
 - Same-origin imagery proxy, fallback diagnostics, source provenance and bounded server-side requests.
 - Next.js App Router, React, TypeScript, Vitest, ESLint and GitHub Actions quality checks.
 - Vercel deployment workflow with no additional paid infrastructure or authentication requirement.
+- 12 passing Vitest tests, TypeScript type-check, ESLint and Next.js production build in CI.
 
 <p>
   <a href="https://github.com/trevorsixey-svg/nexus-earth-1.0"><img src="https://img.shields.io/badge/Source%20Code-GitHub-181717?style=flat-square&logo=github" alt="NEXUS EARTH source code"></a>
@@ -282,7 +287,7 @@ A defensive network-observability research platform combining a Rust event engin
 - Operator-confirmed offline classic PCAP 2.4 Ethernet importer with a 25 MiB / 100,000-packet processing limit.
 - Metadata-only parsing for Ethernet, IPv4/IPv6, TCP/UDP, ICMP and common IPv6 extension headers; packet payloads are not retained.
 - Capture-scope declaration, source provenance, import summaries and historical-capture detection windows.
-- Next.js, React, TypeScript, Rust tests, Clippy, ESLint and GitHub Actions CI.
+- Next.js, React and TypeScript console; 13 passing Rust unit tests, rustfmt, Clippy, frontend checks and Docker image build in GitHub Actions CI.
 - Deployment prepared as a public read-only portfolio demo: Rust/Axum backend on Koyeb Free and Next.js console on Vercel; live rollout is pending health and browser verification.
 - Koyeb runtime binds to the platform-provided port on `0.0.0.0`; CORS is restricted to the exact Vercel origin. Public incident mutations, lab regeneration and PCAP uploads are disabled.
 
@@ -304,7 +309,7 @@ A simulation-first robotics engineering platform for autonomous mobile-robot nav
 - FastAPI control and telemetry service for robot state, scenarios, route planning, physics stepping and world reset.
 - Next.js 15 / React Three Fiber / Three.js interactive 3D digital twin with robot, obstacle geometry, route, LiDAR visualisation and mission controls.
 - Warehouse and obstacle-course simulation scenarios.
-- Python tests and Ruff checks plus a Next.js production build in GitHub Actions.
+- Python simulation tests and Ruff checks with 93% Python source coverage, plus Next.js type-check and production build in GitHub Actions.
 - Resource-conscious, CPU-first architecture using headless PyBullet; no physical robot hardware is connected in this release.
 
 <p>
@@ -324,25 +329,25 @@ The 13 flagship repositories are maintained with a common engineering baseline:
 - Automated tests, linting and dependency-consistency checks where applicable.
 - Pull-request templates plus project-specific bug-report and feature-request forms.
 
-**Latest verified CI snapshot — 4 December 2026:** the Python/TypeScript/Rust CI and CodeQL workflows completed successfully across all 13 flagship repositories. PHANTOM NETWORK additionally validates Rust formatting, Clippy, Rust tests, its Docker image, TypeScript, ESLint, frontend tests and the production console build.
+**Latest verified CI snapshot — 7 December 2026:** the latest main-branch CI and CodeQL workflows passed across all 13 flagship repositories. PHANTOM NETWORK additionally validates Rust formatting, Clippy, Rust tests, its Docker image, TypeScript, ESLint, frontend tests and the production console build.
 
 ### Python branch-coverage baselines
 
-Coverage reporting is now included in CI for the 11 Python-based projects. These are initial measurements, not quality thresholds; untested UI entrypoints and optional integration paths remain visible in the reports. No minimum coverage gate is enforced until the baseline has been reviewed and the most important uncovered paths have tests.
+Coverage reporting is included in CI for the 11 Python-based projects. The figures below are the latest verified branch-coverage results for the importable application packages, excluding untested Streamlit entrypoint scripts. They are not minimum quality gates; optional integrations and remaining uncovered paths continue to be reported.
 
-| Project | Initial coverage |
+| Project | Latest source coverage |
 |---|---:|
-| AI Evaluation & QA | 47% |
-| Data Analytics & Predictive Modelling | 51% |
-| Banking Audit & Fraud Detection | 49% |
-| Enterprise MLOps | 44% |
-| Distributed Data Engineering | 44% |
-| CIVICSHIELD | 59% |
-| FEDERATE AI | 49% |
-| SENTINEL AI | 66% |
-| Autonomous Research Lab | 56% |
-| ORION AI | 52% |
-| ATLAS ROBOTICS | 87% |
+| AI Evaluation & QA | 92% |
+| Data Analytics & Predictive Modelling | 91% |
+| Banking Audit & Fraud Detection | 95% |
+| Enterprise MLOps | 92% |
+| Distributed Data Engineering | 92% |
+| CIVICSHIELD | 87% |
+| FEDERATE AI | 96% |
+| SENTINEL AI | 90% |
+| Autonomous Research Lab | 96% |
+| ORION AI | 89% |
+| ATLAS ROBOTICS | 93% |
 
 NEXUS EARTH and PHANTOM NETWORK use TypeScript/Rust test pipelines and are tracked separately from this Python coverage table.
 
